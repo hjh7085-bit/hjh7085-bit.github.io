@@ -171,7 +171,7 @@ ul{list-style:none;margin:0;padding:0}
 .tb.ghost{opacity:.8}
 .tb-sep{width:1px;height:16px;background:rgba(96,165,250,.22);margin:0 2px}
 .floor-chips{display:flex;gap:3px;flex-wrap:wrap}
-.fchip{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:7px;font-size:9.5px;
+.fchip{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:7px;font-size:9.5px;flex:none;white-space:nowrap;
   color:#a9c8ea;background:rgba(8,20,44,.55);border:1px solid rgba(96,165,250,.2);transition:.15s}
 .fchip b{font-size:9.5px;color:#dff2ff;font-weight:700}
 .fchip span{color:#84a9cc}
@@ -638,6 +638,8 @@ ul{list-style:none;margin:0;padding:0}
   .tb{padding:4px 7px;font-size:9px}
   .tb .ico{width:10px;height:10px}
   .fchip{padding:3px 6px;font-size:9px}
+  .fchip span{display:none}
+  .fchip b{font-size:10px}
   .stage-legend{font-size:8.5px;gap:8px;padding:5px 8px 7px}
   .stage-legend .lg.hint{display:none}
   .mode-strip{margin:8px 12px 0;font-size:10.5px;padding:7px 10px;flex-wrap:wrap}
