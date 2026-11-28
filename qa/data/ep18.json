@@ -1,0 +1,1146 @@
+{
+ "ep": "18",
+ "title": "기준금리 3.25% 인상, 내 대출은 어디로",
+ "series": "데니의 인사이트",
+ "generated": "2026-11-28 14:38",
+ "duration": 1424.31,
+ "source": {
+  "video": "ep18_1080p.mp4",
+  "md5_head": "fc8380022abe778efd192cd2c3d91961",
+  "spec": "1920×1080 24.0fps h264",
+  "bitrate": "2349kbps",
+  "size_mb": 432.2,
+  "ass": "caps18.ass",
+  "stt": "asr30_merged.json",
+  "captions": 456,
+  "stt_segments": 525
+ },
+ "stats": {
+  "captions": 456,
+  "speakers": {
+   "F": 282,
+   "M": 174
+  },
+  "match": 0.8628,
+  "chapters": 5
+ },
+ "rules": [
+  {
+   "id": "audio_subs",
+   "label": "음성-자막 100% 일치",
+   "status": "warn",
+   "metric": "자동 일치율 86.3%",
+   "detail": "블록별 STT 대조(전사 누락 16블록 제외) · 유사도 0.62 미만 34블록은 사람이 듣고 판정"
+  },
+  {
+   "id": "sentence_end",
+   "label": "문장 끝 자막 미소멸",
+   "status": "warn",
+   "metric": "미소멸 88건",
+   "detail": "대조 발화 종료가 자막 종료보다 0.8초 이상 뒤인 블록(문장 끝이 먼저 사라지는 곳)"
+  },
+  {
+   "id": "speaker_color",
+   "label": "남녀 화자 색상 구분",
+   "status": "pass",
+   "metric": "여 282 · 남 174 · 턴 81",
+   "detail": "여성 #FFFFFF · 남성 #7CE8FF · 오디오 턴과 1:1 매칭 대상"
+  },
+  {
+   "id": "readability",
+   "label": "자막 가독성(1~2줄·물음표)",
+   "status": "pass",
+   "metric": "최장 19자 · 3줄 0건",
+   "detail": "한 줄 21자 초과 0건 · 물음표 자막 73개"
+  },
+  {
+   "id": "chapter_cards",
+   "label": "소제목 카드 5개 표시",
+   "status": "pass",
+   "metric": "카드 5개",
+   "detail": "03:03 1부 / 07:35 2부 / 13:22 3부 / 16:58 4부 / 20:41 5부"
+  },
+  {
+   "id": "no_shake",
+   "label": "화면 떨림·인공모션 0건",
+   "status": "pass",
+   "metric": "정지컷 140컷",
+   "detail": "정지 이미지 1.2초 간격 프레임 차 0.00%(제작 기록) · 줌/팬 사용 없음"
+  },
+  {
+   "id": "chart_timing",
+   "label": "도표·설명 박스 타이밍",
+   "status": "pass",
+   "metric": "도표 9컷",
+   "detail": "도표·비교표·설명 박스 장면 수(발화 시점 등장·자막 비겹침은 카드별 확인)"
+  },
+  {
+   "id": "no_escape",
+   "label": "백슬래시·자막 겹침 0건",
+   "status": "pass",
+   "metric": "백슬래시 0 · 겹침 0",
+   "detail": "자막 456블록 · 최초 3.94s · 최종 1417.22s"
+  },
+  {
+   "id": "no_badge_info",
+   "label": "AI 배지·개인정보 0건",
+   "status": "pass",
+   "metric": "0건",
+   "detail": "화면 배지 미노출 원칙 · 자막 내 지명·실명·연락처 없음(제작 기록)"
+  },
+  {
+   "id": "quality",
+   "label": "1080p·20분 이상",
+   "status": "pass",
+   "metric": "1920×1080 · 23.7분",
+   "detail": "h264 24.0fps · 2349kbps · 432.2MB"
+  },
+  {
+   "id": "final_pass",
+   "label": "출고 전 4차 전수 검수",
+   "status": "manual",
+   "metric": "판정 진행률",
+   "detail": "아래 구간을 모두 판정하면 이 배지가 자동으로 채워집니다"
+  }
+ ],
+ "chapters": [
+  {
+   "t": 183.55,
+   "tc": "03:03",
+   "label": "1부",
+   "card_len": 4.5,
+   "silence_before": 3.55
+  },
+  {
+   "t": 455.45,
+   "tc": "07:35",
+   "label": "2부",
+   "card_len": 4.5,
+   "silence_before": 1.67
+  },
+  {
+   "t": 802.1,
+   "tc": "13:22",
+   "label": "3부",
+   "card_len": 4.5,
+   "silence_before": 7.1
+  },
+  {
+   "t": 1018.7,
+   "tc": "16:58",
+   "label": "4부",
+   "card_len": 4.5,
+   "silence_before": 4.7
+  },
+  {
+   "t": 1241.2,
+   "tc": "20:41",
+   "label": "5부",
+   "card_len": 4.5,
+   "silence_before": 3.7
+  }
+ ],
+ "items": [
+  {
+   "id": "ep18-01",
+   "t": 115.96,
+   "end": 118.86,
+   "tc": "01:55",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "근데 여기서 근본적인 의문이 하나 생겨요.",
+   "captionLines": [
+    "한 달에 10만 4천 원이 추가로",
+    "나간다는 건 진짜 뼈 아픈 일인데요?",
+    "근데 여기서 근본적인",
+    "의문이 하나 생겨요.",
+    "보통 우리가 교과서에서",
+    "배울 때는 경기가"
+   ],
+   "stt": "건 진짜 뼈픈 일인데요. 근데 여기서 근본적인 보통 우리가 교과서에서 배울 때는 경기가",
+   "sttSpan": [
+    114.12,
+    121.09
+   ],
+   "image": "assets/ep18/seg-01.jpg",
+   "audio": "assets/ep18/seg-01.mp3",
+   "audioStart": 114.46,
+   "audioLen": 6.9,
+   "shot": {
+    "kind": "img",
+    "name": "bok_room",
+    "a": 115.0,
+    "b": 119.5
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-02",
+   "t": 183.55,
+   "end": 188.05,
+   "tc": "03:03",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "소제목·전환 경계"
+   ],
+   "caption": "좋습니다. 그럼 바로 첫 번째 퍼즐부터 맞춰보죠. / 1부, 기준금리를 올린 진짜 이유부터 보겠습니다.",
+   "captionLines": [
+    "그리고 투자 시장의 미칠",
+    "연쇄적인 파급효과까지",
+    "철저히 파헤쳐 보겠습니다.",
+    "좋습니다. 그럼 바로 첫",
+    "번째 퍼즐부터 맞춰보죠.",
+    "1부, 기준금리를 올린"
+   ],
+   "stt": "전세적인 파급효과까지 철저히 파헤쳐보겠습니다. 좋습니다. 그럼 바로 첫 번째 퍼즐부터 맞춰보죠. 1부. 기준금위를 올린 진짜 이후부터 보겠습니다. 한국은행 금융통화위원회가 모여서 금리를 올렸다고 하는데",
+   "sttSpan": null,
+   "image": "assets/ep18/seg-02.jpg",
+   "audio": "assets/ep18/seg-02.mp3",
+   "audioStart": 183.05,
+   "audioLen": 8.5,
+   "shot": {
+    "kind": "card",
+    "name": "ch1",
+    "a": 183.55,
+    "b": 188.05
+   },
+   "chapter": {
+    "tc": "03:03",
+    "label": "1부",
+    "card_len": 4.5,
+    "silence_before": 3.55
+   }
+  },
+  {
+   "id": "ep18-03",
+   "t": 204.94,
+   "end": 207.92,
+   "tc": "03:24",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "7명의 위원 중 5명만이 인상에 찬성했거든요.",
+   "captionLines": [
+    "아닙니다. 사실 그 회의실",
+    "안은 상당히 팽팽했습니다.",
+    "7명의 위원 중 5명만이",
+    "인상에 찬성했거든요.",
+    "다 찬성한 게 아니었네요?"
+   ],
+   "stt": "아닙니다. 사실 그 회의실 아는 상당히 팽팽했습니다. 다 찬성한 게 아니었네요?",
+   "sttSpan": [
+    201.0,
+    210.5
+   ],
+   "image": "assets/ep18/seg-03.jpg",
+   "audio": "assets/ep18/seg-03.mp3",
+   "audioStart": 203.44,
+   "audioLen": 6.98,
+   "shot": {
+    "kind": "img",
+    "name": "bok_room",
+    "a": 203.2,
+    "b": 207.4
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-04",
+   "t": 293.52,
+   "end": 296.62,
+   "tc": "04:53",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "그 분노와 의문이 너무나 당연합니다.",
+   "captionLines": [
+    "서민들만 쥐고 있는 게 최선인지",
+    "진짜 날카롭게 묻고 싶습니다.",
+    "그 분노와 의문이 너무나 당연합니다.",
+    "솔직히 성장의 과실은",
+    "반도체 같은 대기업들이"
+   ],
+   "stt": "묻고 싶습니다. 솔직히 성장의 과실은 반도체 같은 대기업들이",
+   "sttSpan": [
+    292.51,
+    300.73
+   ],
+   "image": "assets/ep18/seg-04.jpg",
+   "audio": "assets/ep18/seg-04.mp3",
+   "audioStart": 292.02,
+   "audioLen": 7.1,
+   "shot": {
+    "kind": "clip",
+    "name": "p30605452",
+    "a": 293.7,
+    "b": 298.6
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-05",
+   "t": 411.8,
+   "end": 416.46,
+   "tc": "06:51",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "국가경제 전체의 크기와 맞먹는 빚을, 가계가 짊어지고 있다는 건",
+   "captionLines": [
+    "맞습니다, 딱 그 정도 규모죠.",
+    "국가경제 전체의 크기와 맞먹는",
+    "빚을, 가계가 짊어지고 있다는 건",
+    "사실 거대한 시한폭탄을",
+    "안고 뛰는 것 같습니다."
+   ],
+   "stt": "딱 그 정도 규모죠. 사회 크기와 맘먹는 빚을 가게가 짊어지고 있다는 건 사실 거대한 시한폭탄을 안고 뛰는",
+   "sttSpan": [
+    410.52,
+    418.62
+   ],
+   "image": "assets/ep18/seg-05.jpg",
+   "audio": "assets/ep18/seg-05.mp3",
+   "audioStart": 410.3,
+   "audioLen": 8.66,
+   "shot": {
+    "kind": "clip",
+    "name": "p32347687",
+    "a": 408.2,
+    "b": 413.8
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-06",
+   "t": 440.94,
+   "end": 444.34,
+   "tc": "07:20",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "아 그러니까 성장을 누리면서 동시에 빚이라는",
+   "captionLines": [
+    "억제해야만 했던 겁니다.",
+    "아 그러니까 성장을",
+    "누리면서 동시에 빚이라는",
+    "폭탄의 심지를 자르겠다는 거군요."
+   ],
+   "stt": "억제해야만 했던 겁니다. 성장을 누리면서 동시에 비질하는 폭탄의 심지를",
+   "sttSpan": [
+    440.04,
+    446.1
+   ],
+   "image": "assets/ep18/seg-06.jpg",
+   "audio": "assets/ep18/seg-06.mp3",
+   "audioStart": 439.44,
+   "audioLen": 7.4,
+   "shot": {
+    "kind": "clip",
+    "name": "p34298569",
+    "a": 437.6,
+    "b": 443.2
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-07",
+   "t": 455.45,
+   "end": 459.95,
+   "tc": "07:35",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "소제목·전환 경계"
+   ],
+   "caption": "바로 우리들의 지갑이라는 거잖아요. / 여기서 자연스럽게 2부, 내 대출은 어디로",
+   "captionLines": [
+    "브레이크 밟은 이유는 명확해졌습니다.",
+    "그런데 문제는 이",
+    "거시적인 브레이크 페달이",
+    "바로 우리들의 지갑이라는 거잖아요.",
+    "여기서 자연스럽게",
+    "2부, 내 대출은 어디로"
+   ],
+   "stt": "자르겠다는 거군요. 브레이크 밟은 이유는 명확히 하겠습니다. 그런데 문제는 이 거시적인 브레이크 패드가 바로 우리들의... 지갑이라는 거잖아요. 여기서 자연스럽게 2부, 내 대출은 어디로 가는가로 화제를 넘겨보죠. 결국 성장을 누리며 비질 줄이겠다는 두",
+   "sttSpan": null,
+   "image": "assets/ep18/seg-07.jpg",
+   "audio": "assets/ep18/seg-07.mp3",
+   "audioStart": 454.95,
+   "audioLen": 8.5,
+   "shot": {
+    "kind": "card",
+    "name": "ch2",
+    "a": 455.45,
+    "b": 459.95
+   },
+   "chapter": {
+    "tc": "07:35",
+    "label": "2부",
+    "card_len": 4.5,
+    "silence_before": 1.67
+   }
+  },
+  {
+   "id": "ep18-08",
+   "t": 500.65,
+   "end": 503.08,
+   "tc": "08:20",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "한 번 인상분이고, 넉 달 동안 누적된",
+   "captionLines": [
+    "아까 오프닝에서 말한",
+    "10만 4천원은 이번",
+    "한 번 인상분이고, 넉 달 동안 누적된",
+    "거를 합치면 5억",
+    "대출 기준으로 한 달에"
+   ],
+   "stt": "4천 원은 이번 한 번 인상분이고, 5억 대출 기준으로 한 달에 31만 원이",
+   "sttSpan": [
+    499.51,
+    505.43
+   ],
+   "image": "assets/ep18/seg-08.jpg",
+   "audio": "assets/ep18/seg-08.mp3",
+   "audioStart": 499.15,
+   "audioLen": 6.43,
+   "shot": {
+    "kind": "img",
+    "name": "seoul_apt",
+    "a": 500.5,
+    "b": 504.7
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-09",
+   "t": 558.44,
+   "end": 561.65,
+   "tc": "09:18",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "상식적으로 은행이 미래 금리 변동위험을 평생",
+   "captionLines": [
+    "우리가 보통 대출받을 때",
+    "고정금리랑 변동금리 고르잖아요.",
+    "상식적으로 은행이 미래",
+    "금리 변동위험을 평생",
+    "떠안아주는 고정금리가 더",
+    "비싸야 하는 거 아닙니까?"
+   ],
+   "stt": "우리가 보통 대출 받을 때 고정금위랑 변동금위를 이 변동위험을 평생 떠나주는 고정금리가 더",
+   "sttSpan": [
+    554.0,
+    563.04
+   ],
+   "image": "assets/ep18/seg-09.jpg",
+   "audio": "assets/ep18/seg-09.mp3",
+   "audioStart": 556.94,
+   "audioLen": 7.21,
+   "shot": {
+    "kind": "clip",
+    "name": "p7841658",
+    "a": 556.3,
+    "b": 560.5
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-10",
+   "t": 692.44,
+   "end": 699.42,
+   "tc": "11:32",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "첫째는 착시효과입니다. 은행 창구에 가면 특정 조건이나 우대금리를 막 덕지덕지 붙여서",
+   "captionLines": [
+    "함정이요?",
+    "첫째는 착시효과입니다.",
+    "은행 창구에 가면 특정 조건이나",
+    "우대금리를 막 덕지덕지 붙여서",
+    "당장 첫 달에 내는",
+    "이자는 변동형이 살짝"
+   ],
+   "stt": "그리고 구조적 함정 때문입니다. 함정이요? 첫째는 착시효과입니다. 은행 창구에 가면 특정 조건이나 우대금위를",
+   "sttSpan": [
+    692.45,
+    694.66
+   ],
+   "image": "assets/ep18/seg-10.jpg",
+   "audio": "assets/ep18/seg-10.mp3",
+   "audioStart": 690.94,
+   "audioLen": 9.0,
+   "shot": {
+    "kind": "img",
+    "name": "calc_desk",
+    "a": 688.6,
+    "b": 692.8
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-11",
+   "t": 718.44,
+   "end": 721.42,
+   "tc": "11:58",
+   "kind": "mismatch",
+   "severity": "mid",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "그 수백만 원 하는 수수료가 아까워서 주저앉게 되는 겁니다.",
+   "captionLines": [
+    "기존 대출자들이",
+    "고정형으로 갈아타고 싶어도",
+    "그 수백만 원 하는 수수료가",
+    "아까워서 주저앉게 되는 겁니다.",
+    "묶여있는 거군요."
+   ],
+   "stt": "기존 대출자들이 고정형으로 갈아타고 싶어도 그 수백만 원하는 수수료가 아까워서 주저앉게",
+   "sttSpan": [
+    718.3,
+    724.1
+   ],
+   "image": "assets/ep18/seg-11.jpg",
+   "audio": "assets/ep18/seg-11.mp3",
+   "audioStart": 716.94,
+   "audioLen": 6.98,
+   "shot": {
+    "kind": "img",
+    "name": "seoul_apt",
+    "a": 718.0,
+    "b": 722.2
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-12",
+   "t": 786.44,
+   "end": 789.3,
+   "tc": "13:06",
+   "kind": "mismatch",
+   "severity": "mid",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "감당할 수 있는지, DSR, 즉 총부채",
+   "captionLines": [
+    "내 소득으로 이 빚을 감당할 수 있는",
+    "감당할 수 있는지, DSR, 즉 총부채",
+    "원리금상환 비율을 꼼꼼히",
+    "자가 점검하셔야 합니다."
+   ],
+   "stt": "내 소득으로 이 비질 감당할 수 있는지, DSR, 즉 총 부채 원리금상환 비율을 꼼꼼히",
+   "sttSpan": [
+    784.84,
+    791.4
+   ],
+   "image": "assets/ep18/seg-12.jpg",
+   "audio": "assets/ep18/seg-12.mp3",
+   "audioStart": 784.94,
+   "audioLen": 6.86,
+   "shot": {
+    "kind": "img",
+    "name": "seoul_apt",
+    "a": 785.9,
+    "b": 791.5
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-13",
+   "t": 802.1,
+   "end": 806.6,
+   "tc": "13:22",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "소제목·전환 경계"
+   ],
+   "caption": "상황인데, 관점을 완전히 뒤집어서 / 3부, 예금과 적금은 어디로 갑니까?",
+   "captionLines": [
+    "와, 뼈를 때리는 현실적인 조언입니다.",
+    "자, 대출자들에게는",
+    "이렇게 피눈물이 나는",
+    "상황인데, 관점을 완전히 뒤집어서",
+    "3부, 예금과 적금은 어디로 갑니까?",
+    "3부로 넘어가 보죠. 은행이"
+   ],
+   "stt": "와, 뼈를 때리는 현실적인 좋은입니다. 피농물이 나는 상황인데, 관점을 완전히 뒤집어서 산부, 예금과 적금은 어디로 갑니까?로 넘어가 보자. 은행이 대출 이자를 거둬드렸다면, 누군가에게는 이자를 조회할 텐데,",
+   "sttSpan": null,
+   "image": "assets/ep18/seg-13.jpg",
+   "audio": "assets/ep18/seg-13.mp3",
+   "audioStart": 801.6,
+   "audioLen": 8.5,
+   "shot": {
+    "kind": "card",
+    "name": "ch3",
+    "a": 802.1,
+    "b": 806.6
+   },
+   "chapter": {
+    "tc": "13:22",
+    "label": "3부",
+    "card_len": 4.5,
+    "silence_before": 7.1
+   }
+  },
+  {
+   "id": "ep18-14",
+   "t": 808.94,
+   "end": 815.99,
+   "tc": "13:28",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "3부로 넘어가 보죠. 은행이 대출 이자를 거둬들였다면 누군가에게는 이자 잔치가 될 텐데, 금리가",
+   "captionLines": [
+    "3부, 예금과 적금은 어디로 갑니까?",
+    "3부로 넘어가 보죠. 은행이",
+    "대출 이자를 거둬들였다면",
+    "누군가에게는 이자",
+    "잔치가 될 텐데, 금리가",
+    "오르면 예금자에게는"
+   ],
+   "stt": "산부, 예금과 적금은 어디로 갑니까?로 넘어가 보자. 은행이 대출 이자를 거둬드렸다면, 누군가에게는 은행이 대출 이자를 거둬드렸다면, 누군가에게는 이자를 조회할 텐데, 금리가 오르면 예금자에게는 완전히 소식",
+   "sttSpan": [
+    806.0,
+    814.13
+   ],
+   "image": "assets/ep18/seg-14.jpg",
+   "audio": "assets/ep18/seg-14.mp3",
+   "audioStart": 807.44,
+   "audioLen": 9.0,
+   "shot": {
+    "kind": "clip",
+    "name": "p6266655",
+    "a": 807.136,
+    "b": 811.736
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-15",
+   "t": 854.36,
+   "end": 856.14,
+   "tc": "14:14",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치",
+    "자막 0.8초 미만"
+   ],
+   "caption": "재미있는 데이터가 하나 있는데요.",
+   "captionLines": [
+    "평균 3.91%에 최고",
+    "4.21%까지 이자를 쳐주고 있죠.",
+    "재미있는 데이터가 하나 있는데요.",
+    "어떤 거죠?"
+   ],
+   "stt": "있죠. 신규 전기 예금 중에서 4%대 이자를 주는",
+   "sttSpan": [
+    853.55,
+    859.75
+   ],
+   "image": "assets/ep18/seg-15.jpg",
+   "audio": "assets/ep18/seg-15.mp3",
+   "audioStart": 852.86,
+   "audioLen": 5.78,
+   "shot": {
+    "kind": "clip",
+    "name": "p6266655",
+    "a": 852.2,
+    "b": 857.8
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-16",
+   "t": 913.54,
+   "end": 915.56,
+   "tc": "15:13",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "마케팅에 당하기 십상입니다.",
+   "captionLines": [
+    "오, 그렇게 섣불리",
+    "움직이시면 은행의 고도의",
+    "마케팅에 당하기 십상입니다.",
+    "여기에도 세 가지 치명적인",
+    "함정이 숨어있거든요."
+   ],
+   "stt": "그렇게 섣불리 움직이시면 은행의 고도의 마케팅에 이 시각은행의 당하기 십상입니다. 여기에도",
+   "sttSpan": [
+    911.04,
+    917.02
+   ],
+   "image": "assets/ep18/seg-16.jpg",
+   "audio": "assets/ep18/seg-16.mp3",
+   "audioStart": 912.04,
+   "audioLen": 6.02,
+   "shot": {
+    "kind": "clip",
+    "name": "p34839495",
+    "a": 911.0,
+    "b": 916.6
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-17",
+   "t": 976.56,
+   "end": 978.97,
+   "tc": "16:16",
+   "kind": "mismatch",
+   "severity": "mid",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "아, 천만 원씩 쪼개기.",
+   "captionLines": [
+    "언제든 돈을 뺄 수 있는",
+    "유연성을 확보하는 게 중요합니다.",
+    "아, 천만 원씩 쪼개기.",
+    "진짜 실용적인 팁이네요."
+   ],
+   "stt": "아 천만원씩 쪼개기. 진짜 실용적인 팁이네요.",
+   "sttSpan": [
+    976.7,
+    980.94
+   ],
+   "image": "assets/ep18/seg-17.jpg",
+   "audio": "assets/ep18/seg-17.mp3",
+   "audioStart": 975.06,
+   "audioLen": 6.41,
+   "shot": {
+    "kind": "clip",
+    "name": "p34298569",
+    "a": 975.4,
+    "b": 979.6
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-18",
+   "t": 1018.7,
+   "end": 1023.2,
+   "tc": "16:58",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "소제목·전환 경계"
+   ],
+   "caption": "자, 이제 가장 머리 아프고 복잡한 4부로 넘어가겠습니다. / 채권과 주식, 그리고 환율입니다.",
+   "captionLines": [
+    "꼼꼼한 계산 없이는 예금의 혜택마저",
+    "그림의 떡이 될 수 있겠군요.",
+    "자, 이제 가장 머리 아프고",
+    "복잡한 4부로 넘어가겠습니다.",
+    "채권과 주식, 그리고 환율입니다.",
+    "앞서 우리가 한국은행이"
+   ],
+   "stt": "꼼꼼한 계산업시는 예금의 혜택마저 그림의 떡이 될 수 있겠군요. 자, 이제 가장 머리 아프고 복잡한 사업으로 넘어가겠습니다. 책권과 주식, 그리고 환율입니다. 앞서 우리가 한국은행의 기준금니 그러니까 짧은금니를 확실하게 올렸다고 이야기했잖아요?",
+   "sttSpan": null,
+   "image": "assets/ep18/seg-18.jpg",
+   "audio": "assets/ep18/seg-18.mp3",
+   "audioStart": 1018.2,
+   "audioLen": 8.5,
+   "shot": {
+    "kind": "card",
+    "name": "ch4",
+    "a": 1018.7,
+    "b": 1023.2
+   },
+   "chapter": {
+    "tc": "16:58",
+    "label": "4부",
+    "card_len": 4.5,
+    "silence_before": 4.7
+   }
+  },
+  {
+   "id": "ep18-19",
+   "t": 1032.22,
+   "end": 1036.18,
+   "tc": "17:12",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "근데 시장에서 돌아가는 상황을 보면 이 상황을 보면 장기국채 같은 장기금리는",
+   "captionLines": [
+    "짧은 금리를 확실하게",
+    "올렸다고 이야기 했잖아요?",
+    "근데 시장에서 돌아가는 상황을 보면",
+    "이 상황을 보면",
+    "장기국채 같은 장기금리는",
+    "뚝뚝 내리고 주식은 빠진다고요?"
+   ],
+   "stt": "짧은금니를 확실하게 올렸다고 이야기했잖아요? 그런데 시장에서 돌아가는 상황을 보면 장기국채 그런데 시장에서 돌아가는 상황을 보면 장기국채 같은 장기금지는 뚝뚝 내리고 주식은 빠진다고요.",
+   "sttSpan": [
+    1029.5,
+    1035.14
+   ],
+   "image": "assets/ep18/seg-19.jpg",
+   "audio": "assets/ep18/seg-19.mp3",
+   "audioStart": 1030.72,
+   "audioLen": 7.96,
+   "shot": {
+    "kind": "clip",
+    "name": "p38101219",
+    "a": 1027.359,
+    "b": 1032.959
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-20",
+   "t": 1090.36,
+   "end": 1092.92,
+   "tc": "18:10",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "이자율, 즉 장기 금리는 하락하게 되는",
+   "captionLines": [
+    "채권 가격이 오르면",
+    "반대로 그 채권이 주는",
+    "이자율, 즉 장기 금리는 하락하게 되는",
+    "아, 겉으로는 기준금리가",
+    "올랐지만, 채권"
+   ],
+   "stt": "책권 가격이 오르면 반대로 그 책권이 주는 아, 곧으로는 기준금니가 올랐지만, 시장",
+   "sttSpan": [
+    1087.56,
+    1096.82
+   ],
+   "image": "assets/ep18/seg-20.jpg",
+   "audio": "assets/ep18/seg-20.mp3",
+   "audioStart": 1088.86,
+   "audioLen": 6.56,
+   "shot": {
+    "kind": "clip",
+    "name": "p38892330",
+    "a": 1086.159,
+    "b": 1091.759
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-21",
+   "t": 1149.94,
+   "end": 1152.42,
+   "tc": "19:09",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "어 그렇게 쉽게 접근하시면 큰 코 다칩니다.",
+   "captionLines": [
+    "그럼 지금이라도 빨리 은행주를",
+    "사 모셔야 하는 거 아닙니까?",
+    "어 그렇게 쉽게 접근하시면",
+    "큰 코 다칩니다.",
+    "그 화려한 은행 실적",
+    "이면에는 시뻘겋게 물든"
+   ],
+   "stt": "그럼 지금이라도 빨리 은행주를 사모화해야 그 화려한 은행실적 이면에는 10%로렇게",
+   "sttSpan": [
+    1147.32,
+    1156.2
+   ],
+   "image": "assets/ep18/seg-21.jpg",
+   "audio": "assets/ep18/seg-21.mp3",
+   "audioStart": 1148.44,
+   "audioLen": 6.48,
+   "shot": {
+    "kind": "clip",
+    "name": "p26690703",
+    "a": 1144.959,
+    "b": 1150.559
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-22",
+   "t": 1179.2,
+   "end": 1181.77,
+   "tc": "19:39",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "도산하게 되고 이 현실이 결국 은행 건전성을",
+   "captionLines": [
+    "금리가 높아질수록",
+    "한계기업이나 자영업자들이",
+    "도산하게 되고 이 현실이",
+    "결국 은행 건전성을",
+    "위협하는 부메랑으로 돌아올 겁니다."
+   ],
+   "stt": "긴��가 높아질수록 한계기업이나 자영업자들이 이 현실이 결국 은행건전성을 위협하는 부메랑으로",
+   "sttSpan": [
+    1177.06,
+    1183.53
+   ],
+   "image": "assets/ep18/seg-22.jpg",
+   "audio": "assets/ep18/seg-22.mp3",
+   "audioStart": 1177.7,
+   "audioLen": 6.57,
+   "shot": {
+    "kind": "clip",
+    "name": "p38369978",
+    "a": 1174.359,
+    "b": 1179.959
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-23",
+   "t": 1208.5,
+   "end": 1210.38,
+   "tc": "20:08",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "방어에는 유리해졌습니다.",
+   "captionLines": [
+    "좁혀졌고요. 또 다행히",
+    "반도체 흑자 덕에 환율",
+    "방어에는 유리해졌습니다.",
+    "하지만 이게..."
+   ],
+   "stt": "또 다행히 반도체 흑자덕에 환율 방어에는 대출을 방어해는 유리해졌습니다. 하지만",
+   "sttSpan": [
+    1206.0,
+    1212.13
+   ],
+   "image": "assets/ep18/seg-23.jpg",
+   "audio": "assets/ep18/seg-23.mp3",
+   "audioStart": 1207.0,
+   "audioLen": 5.88,
+   "shot": {
+    "kind": "img",
+    "name": "globe_rate",
+    "a": 1203.759,
+    "b": 1209.359
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-24",
+   "t": 1241.2,
+   "end": 1245.7,
+   "tc": "20:41",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "소제목·전환 경계"
+   ],
+   "caption": "결국 근본적인 질문 하나가 남습니다. / 5부, 이 결정은 옳았나?",
+   "captionLines": [
+    "정작 성안의 백성들이 대출 이자",
+    "때문에 굶어 죽어가는 꼴이군요.",
+    "자 이렇게 모든 상황을",
+    "입체적으로 짚어보니",
+    "결국 근본적인 질문 하나가 남습니다.",
+    "5부, 이 결정은 옳았나?"
+   ],
+   "stt": "걸었는데 정작 성안의 백성들이 대출 이자 때문에 굶어 죽어가는 꼴이군요. 이렇게 모든 상황을 입체적으로 짚어보니 오프, 이 결정은 오랬나? 그리고 우리의 대형입니다. 과연 이 결정이 최선이었을지 아까 동결을 주장했던 소수위견의 반론부터 들어보겠습니다.",
+   "sttSpan": null,
+   "image": "assets/ep18/seg-24.jpg",
+   "audio": "assets/ep18/seg-24.mp3",
+   "audioStart": 1240.7,
+   "audioLen": 8.5,
+   "shot": {
+    "kind": "card",
+    "name": "ch5",
+    "a": 1241.2,
+    "b": 1245.7
+   },
+   "chapter": {
+    "tc": "20:41",
+    "label": "5부",
+    "card_len": 4.5,
+    "silence_before": 3.7
+   }
+  },
+  {
+   "id": "ep18-25",
+   "t": 1245.96,
+   "end": 1248.44,
+   "tc": "20:45",
+   "kind": "mismatch",
+   "severity": "mid",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "5부, 이 결정은 옳았나?",
+   "captionLines": [
+    "5부, 이 결정은 옳았나?",
+    "그리고 우리의 대안입니다."
+   ],
+   "stt": "오프, 이 결정은 오랬나?",
+   "sttSpan": [
+    1246.0,
+    1248.5
+   ],
+   "image": "assets/ep18/seg-25.jpg",
+   "audio": "assets/ep18/seg-25.mp3",
+   "audioStart": 1244.46,
+   "audioLen": 6.48,
+   "shot": {
+    "kind": "img",
+    "name": "small_shop",
+    "a": 1245.7,
+    "b": 1250.11
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep18-26",
+   "t": 1356.82,
+   "end": 1358.8,
+   "tc": "22:36",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "이것이 이번 결정의 실체 아닙니까?",
+   "captionLines": [
+    "이 숫자가 머리를 떠나지 않네요.",
+    "이것이 이번 결정의 실체 아닙니까?",
+    "맞습니다. 이 숫자는 물가와 빚을",
+    "잡기 위한 거시적인 비용이죠."
+   ],
+   "stt": "이 숫자가 머리를 떠나지 않네요. 맞습니다. 이 숫자는 물가와 비질잡기 위한",
+   "sttSpan": [
+    1355.04,
+    1362.25
+   ],
+   "image": "assets/ep18/seg-26.jpg",
+   "audio": "assets/ep18/seg-26.mp3",
+   "audioStart": 1355.32,
+   "audioLen": 5.98,
+   "shot": {
+    "kind": "img",
+    "name": "rate_dial",
+    "a": 1351.9,
+    "b": 1357.5
+   },
+   "chapter": null
+  }
+ ]
+}
