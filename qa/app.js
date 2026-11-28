@@ -13,7 +13,7 @@ const CONFIG = {
   CLIP_PRE: 12,          // 의심 지점 12초 전부터
   CLIP_LEN: 30,          // 딱 30초
   VERSION: '3.0',
-  // 수정 지시서 → 구글 드라이브 저장 웹 앱(Apps Script doPost, hjh7085@gmail.com 배포)
+  // 수정 지시서 → 구글 드라이브 저장 웹 앱(Apps Script doPost, 본인 계정으로 배포)
   HOOK: 'https://script.google.com/macros/s/AKfycbyMKoEGXLTxOtS1yhcveRzjlPsqx6Nc3JIyGmJrZ3T-z01K7O50niThxgC9kG4EQozglg/exec',
 };
 const K = {
