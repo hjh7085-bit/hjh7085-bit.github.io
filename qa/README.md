@@ -1,58 +1,72 @@
-# Denny Studio QA — 유튜브 완성본 웹검수기
+# Denny Studio QA — 영상 원클릭 검수 콘솔
 
-완성본(1080p mp4)을 **자막·STT·샷 타임라인과 자동 대조**해 의심 구간을 카드로 뽑아 주고,
-사람이 **프레임·구간 오디오·발화 대조**를 보며 판정하면 **수정 지시서**로 한 번에 내보내는 검수 콘솔입니다.
+완성본(preview.mp4)을 **실제 플레이어로 바로 재생**하면서, 지금 나오는 음성 타이밍의 자막만 실시간으로 보여 주고
+**원클릭 판정 → 다음 의심 구간 자동 이동 → 수정 지시서 → 구글 드라이브 전송**까지 한 화면에서 끝내는 검수기입니다.
 
 - 주소: `https://hjh7085-bit.github.io/qa/`
-- 바로 열기: `https://hjh7085-bit.github.io/qa/?k=<PIN>` (PIN 을 파라미터로 넘기면 잠금 화면 없이 진입)
-- PIN 은 오른쪽 위 ⚙ 에서 이 기기 기준으로 변경할 수 있습니다. 기본값은 코드에 평문으로 두지 않고
-  해시(`app.js` 의 `CONFIG.PIN_HASH`)만 둡니다. 새 해시는 콘솔에서 `await pinHash('새PIN')` 결과를 붙여 넣습니다.
+- 바로 열기: `https://hjh7085-bit.github.io/qa/?k=<PIN>` (PIN 파라미터로 잠금 화면 없이 진입)
+- PIN 은 ⚙ 에서 이 기기 기준으로 변경할 수 있습니다. 기본값은 코드에 평문으로 두지 않고 해시(`app.js` 의 `CONFIG.PIN_HASH`)만 둡니다.
 
-## 쓰는 순서
-1. 회차를 열면 위쪽에 **11대 공통 제작 기준** 자동 체크와 KPI(길이·자동 일치율·의심 구간·진행률)가 뜹니다.
-2. 카드마다 **타임코드 · 화자(색) · 이슈 유형 · 스틸컷 · 구간 오디오(1.0/1.25/1.5배속, 3초 되감기) · STT vs 자막 diff** 를 확인합니다.
-3. `✅ 이상 없음` / `✏️ 수정 필요` 로 판정합니다. 수정 필요를 고르면 유형(자막 오타·음성 컷/대체·화자 색 변경·소제목 위치·화면/도표)과 메모를 적습니다.
-   판정·메모·직접 추가한 구간은 브라우저(`localStorage`)에 이 기기 기준으로 자동 저장됩니다.
-4. 오른쪽 **수정 지시서 복사** 로 타임코드 순 텍스트를 복사해 채팅에 붙여 넣고, **검수 결과 JSON 저장** 으로 전체 판정을 파일로 남깁니다.
-5. 자동 탐지에 없는 지점은 `＋ 구간` 으로 타임코드·화자·메모를 직접 추가합니다.
+## 쓰는 순서 (종목 스캔 방식)
 
-단축키: `J`/`K` 다음·이전 구간, `Space` 재생·정지, `1` 확인 완료, `2` 수정 필요, `N` 구간 추가.
+1. 회차를 열고 **[🔍 의심 구간 자동 스캔]** 한 번. (재방문 시엔 이미 추려진 목록이 바로 뜨고 `🔁 다시 스캔` 으로 새로 돌릴 수 있습니다)
+2. 목록에서 구간을 누르면 **의심 지점 12초 전부터 딱 30초**(`clipStart = segStart - 12`, `clipEnd = clipStart + 30`)만 재생됩니다.
+   - 진행바·시간은 `00:00 / 00:30` (＋ 실제 본편 타임코드) 기준, 30초 끝에서 자동 정지(🔁 로 반복).
+   - `풀영상 이어보기` 를 누르면 30초 제한이 풀리고 전체 영상 모드로 전환됩니다.
+3. 플레이어 아래 **실시간 자막 박스** 는 `video.currentTime` 을 프레임 단위로 따라가며 그 시각의 자막 블록만 표시합니다.
+   화자 색·시작~끝 시각·STT 발화 대조(일치율, 틀린 단어 강조)가 함께 나오고, 음성이 없는 구간은 `(무음 n.n초)` / `🎬 소제목 카드` 로 표시됩니다.
+   의심 지점을 지나갈 때는 `⚠️ 의심 지점` 배지가 뜹니다.
+4. **[✓ 이상 없음]**(`1`) 또는 **[✏️ 수정 필요]**(`2`) 한 번 → 판정 저장, **자동으로 다음 의심 구간의 30초 클립이 이어서 재생**됩니다(자동 넘김 on/off).
+   `📍 지금 구간 찍기`(`M`)는 재생 중 아무 지점이나 즉시 수정 목록에 담습니다.
+5. 우측(모바일은 하단) **수정 지시서** → `📋 지시서 복사` · `📤 드라이브로 보내기` · `💾 JSON 저장`.
+6. 상단 **📁 드라이브 최종본 열기** 는 그 회차의 1080p 최종본 링크(`drive_url`)로 바로 갑니다.
+
+단축키: `Space`/`K` 재생·정지, `←`/`→` 3초, `1` 이상 없음, `2` 수정 필요, `M` 지금 찍기, `J` 다음 구간, `S` 스캔, `F` 풀영상.
+
+## 구글 드라이브 전송 (연결 완료)
+
+`📤 드라이브로 보내기` 는 Apps Script 웹 앱(`doPost`)으로 `ep{N}_qa_YYYYMMDD_HHMMSS.json` + `.txt` 를 보내고,
+드라이브의 **`Denny_QA_수정지시서`** 폴더에 저장합니다.
+
+- 웹 앱: 프로젝트 `Denny QA Drive` (계정 hjh7085@gmail.com, 실행: 나 / 액세스: 모든 사용자)
+- 기본 웹훅은 `app.js` 의 `CONFIG.HOOK` 에 들어 있고, ⚙ 설정에서 다른 URL 로 바꿀 수 있습니다(비우면 기본값).
+- Apps Script 응답에는 CORS 헤더가 없으므로 브라우저는 `mode:'no-cors'` 로 보냅니다 → 전송은 되지만 응답 본문은 읽지 않습니다.
+  배포 코드(`Code.gs`)는 ⚙ 설정 창에 내장돼 있고 `코드 복사` 로 꺼낼 수 있습니다.
 
 ## 회차 데이터 만들기 (새 편 제작 시)
 
 ```bash
 python3 work/qa_builder.py \
-  --ep 19 --title "제로음료, 정말 몸에 좋을까" \
-  --video work/yt_nb19/ep19_1080p.mp4 \
-  --ass   work/yt_nb19/build/caps19.ass \
-  --stt   work/yt_nb19/build/asr30_merged.json \
-  --shots work/yt_nb19/build/shots19.json \
-  --out-dir <repo>/qa --max-items 26
+  --ep 20 --title "제로음료, 정말 몸에 좋을까" \
+  --video work/yt_nb20/ep20_1080p.mp4 \
+  --ass   work/yt_nb20/build/caps20.ass \
+  --stt   work/yt_nb20/build/asr30_ep20.json \
+  --shots work/yt_nb20/build/shots20.json \
+  --drive-url "https://drive.google.com/file/d/<최종본ID>/view" \
+  --out-dir <repo>/qa --max-items 28
 ```
 
+- 빌더가 **검수용 경량 mp4**(`assets/ep20/preview.mp4`, 854×480 · H.264 CRF33 · 오디오 64k 모노 · `+faststart`)를 자동 생성합니다.
+  80MB 를 넘으면 640×360/CRF34 로 다시 인코딩하고, 600초 단위로 나눠 인코딩한 뒤 이어 붙입니다(긴 영상 한 번 인코딩은 메모리 부족으로 죽는 환경이 있음).
+  이미 원본보다 새 파일이 있으면 인코딩을 건너뜁니다(`--no-preview` 로 생략).
 - ffmpeg/ffprobe 는 PATH → `FFMPEG`/`FFPROBE` 환경변수 → imageio-ffmpeg → static_ffmpeg 순으로 찾습니다.
-- 결과: `qa/data/epNN.json`, `qa/assets/epNN/seg-XX.jpg|mp3`, `qa/data/index.json` 자동 갱신(회차 선택기에 바로 뜸).
-- `--shots` 가 없으면 `--chapter "03:04=1부,07:35=2부"` 로 소제목 지점만 넘겨도 됩니다.
-- `--max-items`, `--clip-sec`(기본 9초), `--min-gap`(기본 22초)로 분량을 조절합니다.
-- `--debug` 로 뽑힌 후보를 미리 볼 수 있습니다.
+- 결과: `qa/data/epNN.json`, `qa/data/index.json` 자동 갱신, `qa/assets/epNN/preview.mp4`.
 
 ## 데이터 스키마 (epNN.json)
 
 | 키 | 내용 |
 |---|---|
 | `ep`, `title`, `series`, `duration` | 회차 정보 |
-| `source` | 영상 규격·비트레이트·용량·MD5·자막/STT 블록 수 |
-| `stats` | 자막 수, 화자 분포(F/M), 자동 일치율, 카드 수 |
-| `rules[]` | 11대 기준: `{id,label,status:'pass\|warn\|fail\|manual',metric,detail}` |
+| `video_url` | 검수용 경량 영상 경로(`assets/epNN/preview.mp4`) |
+| `preview` | `{video, scale, crf, size_mb}` |
+| `drive_url` | 수정 완료 후 최종 1080p 드라이브 링크 |
+| `cues[]` | 전체 자막 블록 `{s,e,lines[],text,spk,color,sim,recall,stt,flag:'sus'|'blind'|null}` — 실시간 자막 동기화의 원본 |
+| `gaps[]` | 음성 없는 구간 `{s,e,kind:'silence'|'chapter',label}` — 자막이 밀리는 곳을 눈에 보이게 |
+| `items[]` | 의심 구간 `{id,t,end,tc,kind:'mismatch'|'chapter',severity,caption,stt,...}` |
+| `rules[]` | 11대 기준 `{id,label,status,metric,detail}` |
 | `chapters[]` | 소제목 카드 `{t,tc,label,card_len,silence_before}` |
-| `items[]` | 검수 구간 `{id,t,end,tc,kind:'mismatch\|chapter\|manual',speaker,speakerName,color,types[],caption,captionLines[],stt,sttSpan,image,audio,audioStart,audioLen,shot,chapter}` |
+| `stats`, `source` | 자막 수·화자 분포·일치율 / 원본 규격 |
 
-## 판정 자동 체크 방식
+## 보안
 
-- **음성-자막 일치**: 자막 블록마다 시간이 겹치는 STT 구간 중 가장 잘 맞는 연속 구간을 골라 **자막 단어가 발화에서 확인되는 비율(단어 일치율)** 을 잽니다. 70% 이하이면서 전사가 구간을 50% 이상 덮은 블록을 ‘의심’으로 올리고, 전사 누락·미포착 구간은 자동 판정에서 빼고 카드에 “오디오로 직접 확인” 안내를 답니다.
-- **문장 끝 미소멸**: 대조 발화 종료가 자막 종료보다 0.8초 이상 뒤인 블록 수.
-- **소제목 카드**: 샷 타임라인의 카드 구간 길이(4.5초)·직전 무음(0.4초 이상)을 실측해 판정.
-- **백슬래시·겹침**: ASS 오버라이드 태그를 제거한 뒤 `\` 노출과 블록 시간 겹침을 0건으로 확인.
-- **화질·길이**: ffprobe 로 1920×1080·20분 이상을 확인.
-
-검수 기록·메모는 서버로 보내지 않습니다. 전부 브라우저 안에만 저장됩니다.
+PIN 잠금, `noindex`, 외부 라이브러리 0, 판정·메모는 브라우저 localStorage 에만 저장(서버 전송 없음, 드라이브 전송은 사용자가 버튼을 누를 때만).

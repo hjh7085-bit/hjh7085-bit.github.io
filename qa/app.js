@@ -13,6 +13,8 @@ const CONFIG = {
   CLIP_PRE: 12,          // 의심 지점 12초 전부터
   CLIP_LEN: 30,          // 딱 30초
   VERSION: '3.0',
+  // 수정 지시서 → 구글 드라이브 저장 웹 앱(Apps Script doPost, hjh7085@gmail.com 배포)
+  HOOK: 'https://script.google.com/macros/s/AKfycbyMKoEGXLTxOtS1yhcveRzjlPsqx6Nc3JIyGmJrZ3T-z01K7O50niThxgC9kG4EQozglg/exec',
 };
 const K = {
   pin: 'dsqa.pin', auth: 'dsqa.auth', ep: 'dsqa.ep', hook: 'dsqa.hook',
@@ -647,7 +649,7 @@ function downloadJSON() {
 }
 
 async function sendDrive() {
-  const url = (localStorage.getItem(K.hook) || '').trim();
+  const url = hookUrl();
   if (!url) {
     toast('드라이브 웹훅이 없습니다 · ⚙ 에서 넣거나 파일로 저장하세요', 3200);
     openSettings();
@@ -738,8 +740,10 @@ function doGet() {
     .setMimeType(ContentService.MimeType.JSON);
 }`;
 
+const hookUrl = () => (localStorage.getItem(K.hook) || CONFIG.HOOK || '').trim();
+
 function openSettings() {
-  $('#hookUrl').value = localStorage.getItem(K.hook) || '';
+  $('#hookUrl').value = hookUrl();
   $('#gsCode').textContent = GS_CODE;
   $('#modal').hidden = false;
   $('#mSettings').hidden = false;
@@ -844,7 +848,8 @@ function bindUI() {
   $('#hookSave').addEventListener('click', () => {
     const v = $('#hookUrl').value.trim();
     if (v && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(v)) { toast('Apps Script 배포 URL(.../exec)을 넣어주세요'); return; }
-    localStorage.setItem(K.hook, v); toast(v ? '웹훅을 저장했습니다' : '웹훅을 지웠습니다');
+    localStorage.setItem(K.hook, v);
+    toast(v ? '웹훅을 저장했습니다' : '기본 웹훅(연결된 Denny QA Drive)을 씁니다');
   });
   $('#hookTest').addEventListener('click', async () => {
     const v = $('#hookUrl').value.trim();
