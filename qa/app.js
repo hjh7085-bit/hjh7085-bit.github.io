@@ -153,7 +153,7 @@ async function loadEpisode(file) {
   renderSheet();
   renderStats();
   updateCaption(true);
-  if (S.scanned) { revealScan(true); selectFirst(); }
+  if (S.scanned) { revealScan(true); selectFirst(false); }
   else { showEmptyList(); }
 }
 
@@ -210,11 +210,11 @@ function selectItem(i, autoplay = true) {
   scrollRowIntoView(it.id);
 }
 
-function selectFirst() {
+function selectFirst(autoplay = true) {
   const list = visibleItems();
   if (!list.length) return;
   const firstUnjudged = list.findIndex((it) => !verdictOf(it.id));
-  selectItem(firstUnjudged < 0 ? 0 : firstUnjudged, true);
+  selectItem(firstUnjudged < 0 ? 0 : firstUnjudged, autoplay);
 }
 
 function scrollRowIntoView(id) {
@@ -244,7 +244,8 @@ function seekBy(d) {
 function cueAt(t) {
   let lo = 0, hi = S.cues.length - 1, best = -1;
   while (lo <= hi) { const m = (lo + hi) >> 1; if (S.cues[m].s <= t) { best = m; lo = m + 1; } else hi = m - 1; }
-  for (let i = best; i >= 0 && i >= best - 4; i--) if (t <= S.cues[i].e + 0.001) return i;
+  // 자막 사이 0.3초 미만 틈은 앞 자막을 그대로 유지(경계에서 깜빡이며 '자막 없음'이 뜨지 않게)
+  for (let i = best; i >= 0 && i >= best - 6; i--) if (t <= S.cues[i].e + 0.34) return i;
   return -1;
 }
 function gapAt(t) {
