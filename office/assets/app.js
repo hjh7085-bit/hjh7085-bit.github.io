@@ -27,6 +27,11 @@
   const GEMINI_MODEL_PREF = ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.7-flash'];
   // 서비스가 종료되어 404가 나는 구버전 — 저장된 값이면 새 기본값으로 바꾼다
   const GEMINI_RETIRED = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-pro'];
+  // 503(high demand)·429(rate limit) 혼잡 시 우회 후보 — 모델 목록을 못 불러와도 이 순서로 시도한다
+  const GEMINI_BUSY_STATUS = [429, 503];
+  const GEMINI_BUSY_FALLBACK = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash', 'gemini-flash-latest'];
+  const GEMINI_BUSY_MAX = 3; // 현재 모델을 뺀 순차 우회 시도 횟수
+  const GEMINI_BUSY_MSG = '구글 무료 서버가 일시 혼잡합니다. 잠시 후 다시 시도하거나 Lite 모델을 선택해 주세요.';
 
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -228,6 +233,29 @@
     return /is not found|not found for API version|is not supported|does not exist|no longer available|unsupported model/i.test(String(txt || ''));
   }
 
+  // 서버가 붐벼서 잠깐 막힌 경우(503 high demand / 429 rate limit) 판별
+  // 403·400처럼 키·요청 문제인 오류를 혼잡으로 오인하지 않도록 상태 코드를 먼저 본다
+  function looksModelBusy(status, txt) {
+    const st = Number(status);
+    if (GEMINI_BUSY_STATUS.indexOf(st) >= 0) return true;
+    return /high demand|overloaded|temporarily unavailable|server is busy|try again later/i.test(String(txt || ''));
+  }
+
+  // 혼잡 우회 후보: 현재 모델과 이미 시도한 모델은 빼고, Lite 계열을 먼저
+  function busyCandidates(current, tried, pool) {
+    const seen = {};
+    [current].concat(tried || []).forEach(m => { if (m) seen[m] = 1; });
+    const lite = [], other = [];
+    const add = (m) => {
+      if (!m || seen[m]) return;
+      seen[m] = 1;
+      (/lite/i.test(m) ? lite : other).push(m);
+    };
+    (pool || []).forEach(add);
+    GEMINI_BUSY_FALLBACK.forEach(add);
+    return lite.concat(other);
+  }
+
   async function geminiCall(model, key, payload) {
     const url = `${GEMINI_API}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
     const res = await fetch(url, {
@@ -237,6 +265,64 @@
     });
     const txt = await res.text();
     return { res, txt };
+  }
+
+  // Gemini 호출 + 자동 우회
+  //  404 → 모델이 사라짐: 사용 가능한 모델로 교체(설정에도 반영)
+  //  503·429 → 일시 혼잡·한도: 기본 모델 설정은 그대로 두고 다른 모델로 임시 우회
+  async function callGeminiWithFallback(id, key, payload) {
+    const tried = [];
+    const note = (msg, cls) => { if (id) addLog(id, msg, cls); };
+    let model = S.settings.geminiModel || DEFAULT_SETTINGS.geminiModel;
+    let r = await geminiCall(model, key, payload);
+    tried.push(model);
+
+    if (!r.res.ok && looksModelMissing(r.res.status, r.txt)) {
+      note(`모델 ${model} 사용 불가(${r.res.status}) · 사용 가능 모델 조회 중`, 'err');
+      const next = await healGeminiModel(key, tried.slice());
+      if (next) {
+        const prev = model;
+        model = next; tried.push(model);
+        note(`모델 자동 전환 · ${prev} → ${next}`, 'sys');
+        r = await geminiCall(model, key, payload);
+      }
+    }
+
+    let bypassFrom = '';
+    if (!r.res.ok && looksModelBusy(r.res.status, r.txt)) {
+      bypassFrom = model;
+      let pool = S.geminiModels.slice();
+      if (!pool.length) { try { pool = await fetchGeminiModels(key); } catch (e) { pool = []; } }
+      const cands = busyCandidates(model, tried, pool).slice(0, GEMINI_BUSY_MAX);
+      note(cands.length
+        ? `모델 ${model} 혼잡(${r.res.status}) · 대체 모델 ${cands.length}개로 우회 시도`
+        : `모델 ${model} 혼잡(${r.res.status}) · 시도할 대체 모델이 없습니다`, cands.length ? 'warn' : 'err');
+      for (let i = 0; i < cands.length; i++) {
+        const cand = cands[i];
+        if (i) await sleep(350);
+        tried.push(cand);
+        r = await geminiCall(cand, key, payload);
+        if (r.res.ok) {
+          const prev = model; model = cand;
+          note(`혼잡 우회 · ${prev} → ${cand}로 연결됨`, 'warn');
+          break;
+        }
+        if (looksModelBusy(r.res.status, r.txt) || looksModelMissing(r.res.status, r.txt)) {
+          note(`${cand} 역시 응답 불가(${r.res.status})`, 'sys');
+          continue;
+        }
+        break; // 키·요청 자체의 문제면 다른 모델을 더 시도해도 같다
+      }
+    }
+
+    const allBusy = !r.res.ok && looksModelBusy(r.res.status, r.txt);
+    const info = {
+      model, tried: tried.slice(), allBusy,
+      bypassed: (bypassFrom && bypassFrom !== model) ? { from: bypassFrom, to: model } : null
+    };
+    S.lastGemini = info;
+    if (allBusy) note(`혼잡 우회 실패 · ${tried.join(' → ')} 모두 응답 불가`, 'err');
+    return Object.assign({ res: r.res, txt: r.txt }, info);
   }
 
   // 404가 나면 사용 가능한 모델을 조회해 1순위 모델로 갈아끼운다
@@ -613,22 +699,14 @@
         contents: [{ role: 'user', parts: [{ text: user }] }],
         generationConfig: { temperature: 0.85, maxOutputTokens: maxTokens }
       };
-      let model = s.geminiModel || DEFAULT_SETTINGS.geminiModel;
-      let r = await geminiCall(model, s.geminiKey, payload);
-      // ── 404 자동 폴백: 이 키로 쓸 수 있는 모델을 찾아 1회 재시도 ──
-      if (!r.res.ok && looksModelMissing(r.res.status, r.txt)) {
-        const first = model;
-        addLog(id, `모델 ${first} 사용 불가(${r.res.status}) · 사용 가능 모델 조회 중`, 'err');
-        const next = await healGeminiModel(s.geminiKey, [first]);
-        if (next) {
-          model = next;
-          addLog(id, `모델 자동 전환 · ${first} → ${next}`, 'sys');
-          r = await geminiCall(model, s.geminiKey, payload);
-          if (r.res.ok) toast(`모델을 ${next}(으)로 자동 전환했습니다`, 'ok');
-        }
-      }
+      // 404(모델 종료)와 503·429(혼잡) 모두 callGeminiWithFallback이 처리한다
+      const r = await callGeminiWithFallback(id, s.geminiKey, payload);
       const res = r.res, txt = r.txt;
-      if (!res.ok) throw new Error(`Gemini ${res.status} · ${short(txt, 160)}`);
+      if (!res.ok) {
+        if (r.allBusy) throw new Error(GEMINI_BUSY_MSG);
+        throw new Error(`Gemini ${res.status} · ${short(txt, 160)}`);
+      }
+      if (r.bypassed) toast(`혼잡 우회 · ${r.bypassed.from} → ${r.bypassed.to}로 연결됨`, 'warn');
       let j; try { j = JSON.parse(txt); } catch (e) { throw new Error('Gemini 응답을 해석할 수 없습니다'); }
       const out = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [])
         .map(p => p.text || '').join('').trim();
@@ -1046,11 +1124,15 @@
       const t0 = Date.now();
       const out = await callAI('ji_eun', '연결 테스트', { test: true, maxTokens: 512 });
       const sec = ((Date.now() - t0) / 1000).toFixed(1);
-      const swapped = S.settings.mode === 'gemini' && S.settings.geminiModel !== before
-        ? ` · 모델 ${S.settings.geminiModel} 자동 전환` : '';
-      setStatus(`연결 성공 · ${sec}s${S.settings.mode === 'gemini' ? ` · ${S.settings.geminiModel}` : ''} · "${short(out.replace(/\n/g, ' '), 30)}"${swapped}`, 'ok');
-      if (S.settings.mode === 'gemini') setGeminiHint(`연결 성공 · 사용 모델 ${S.settings.geminiModel}`, 'ok');
-      toast('API 연결에 성공했습니다', 'ok');
+      const g = S.settings.mode === 'gemini' ? (S.lastGemini || {}) : null;
+      // 혼잡 우회로 붙었으면 어떤 모델로 넘어갔는지 상태줄에 그대로 적는다
+      const swapped = g && S.settings.geminiModel !== before ? ' · 기본 모델 자동 전환' : '';
+      const route = g
+        ? (g.bypassed ? ` · 혼잡 우회 · ${g.bypassed.from} → ${g.bypassed.to}로 연결됨` : ` · ${g.model || S.settings.geminiModel}`)
+        : '';
+      setStatus(`연결 성공 · ${sec}s${route} · "${short(out.replace(/\n/g, ' '), 30)}"${swapped}`, 'ok');
+      if (S.settings.mode === 'gemini') setGeminiHint(`연결 성공 · 사용 모델 ${(g && g.model) || S.settings.geminiModel}${g && g.bypassed ? ' (혼잡 우회)' : ''}`, 'ok');
+      toast(g && g.bypassed ? `혼잡 우회 · ${g.bypassed.to}로 연결됐습니다` : 'API 연결에 성공했습니다', 'ok');
     } catch (e) {
       setStatus('연결 실패 · ' + short(e.message, 120), 'err');
       if (S.settings.mode === 'gemini') setGeminiHint('연결 실패 · ' + short(e.message, 140), 'err');
