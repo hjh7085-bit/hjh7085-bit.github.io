@@ -28,7 +28,7 @@
 `📤 드라이브로 보내기` 는 Apps Script 웹 앱(`doPost`)으로 `ep{N}_qa_YYYYMMDD_HHMMSS.json` + `.txt` 를 보내고,
 드라이브의 **`Denny_QA_수정지시서`** 폴더에 저장합니다.
 
-- 웹 앱: 프로젝트 `Denny QA Drive` (계정 hjh7085@gmail.com, 실행: 나 / 액세스: 모든 사용자)
+- 웹 앱: 프로젝트 `Denny QA Drive` (본인 계정으로 실행 · 액세스: 모든 사용자)
 - 기본 웹훅은 `app.js` 의 `CONFIG.HOOK` 에 들어 있고, ⚙ 설정에서 다른 URL 로 바꿀 수 있습니다(비우면 기본값).
 - Apps Script 응답에는 CORS 헤더가 없으므로 브라우저는 `mode:'no-cors'` 로 보냅니다 → 전송은 되지만 응답 본문은 읽지 않습니다.
   배포 코드(`Code.gs`)는 ⚙ 설정 창에 내장돼 있고 `코드 복사` 로 꺼낼 수 있습니다.
