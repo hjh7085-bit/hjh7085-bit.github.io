@@ -1485,7 +1485,6 @@ ${core}
     const th = threadsOf(firstId)[0];
     S.threadId = th ? th.id : null;
     selectAgent(firstId, false);
-    if (mqSheet.matches) openSheet();
   }
 
   function selectAgent(id, focus) {
