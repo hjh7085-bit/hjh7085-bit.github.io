@@ -1667,7 +1667,9 @@ ${core}
     if (mqSheet.matches) { fab.hidden = S.view !== 'home'; }
     else { fab.hidden = true; closeSheet(); }
   }
+  let sheetOpenedAt = 0;
   function openSheet() {
+    sheetOpenedAt = Date.now();
     $('#cmdPanel').classList.add('open');
     $('#sheetBackdrop').hidden = false;
     document.body.classList.add('sheet-open');
@@ -1805,7 +1807,11 @@ ${core}
     });
 
     $('#sheetFab').addEventListener('click', openSheet);
-    $('#sheetBackdrop').addEventListener('click', closeSheet);
+    $('#sheetBackdrop').addEventListener('click', () => {
+      // 패널을 연 직후 따라오는 클릭으로 바로 닫히지 않게 한다
+      if (Date.now() - sheetOpenedAt < 450) return;
+      closeSheet();
+    });
     $('#sheetGrip').addEventListener('click', closeSheet);
     mqSheet.addEventListener('change', syncSheet);
     let rz = null;
