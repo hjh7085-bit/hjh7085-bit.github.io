@@ -310,7 +310,7 @@ function updateCaption(force) {
         sub.innerHTML = '🎙 전사 없음 — 소리로 직접 확인하세요';
       }
     }
-    $('#lcRate').textContent = `${S.rate.toFixed(2).replace(/0$/, '')}x`;
+    $('#lcRate').textContent = `${S.rate}x`;
     lastRender = { cue: ci, item: it ? it.id : null };
   }
 
