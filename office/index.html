@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#050a1a">
+<meta name="description" content="DENNY AI HOLDINGS · 6개 계열사와 5명 핵심 에이전트에게 업무를 지시하고 결과물을 받는 AI 오피스 콘솔.">
+<title>DENNY AI OFFICE · DENNY AI HOLDINGS</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M9.5 21.5V13h5v8.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15"/><path d="M15 9h3a2 2 0 0 1 2 2v10"/><path d="M2 21h20M8 8h3M8 12h3M8 16h3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5 20 12 7 19.5Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6.5 20V11M12 20V5M17.5 20v-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 5.6a5.2 5.2 0 0 0-7.4 0L12 6.7l-1.1-1.1a5.2 5.2 0 0 0-7.4 7.4L12 21l8.5-8a5.2 5.2 0 0 0 0-7.4Z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 21C6 21 3 17.5 3 12.5 3 7 8 3.5 17 3c.5 9-2.5 14-6 18Z"/><path d="M4 21c3-3.5 5.5-7 7-12"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14.5v2.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 10.2l7 2.8 2.8 7Z"/><path d="M21.5 2.5 9.8 13"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3.5"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.2 17.3 4 12.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.2l1.9 4.9 4.9 1.9-4.9 1.9L12 16.8l-1.9-4.9L5.2 10l4.9-1.9Z"/><path d="M18.4 15.4l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9.5 10.5 12 7 14.5M12.5 15h4.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M21 3.5V9h-5.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2"/><path d="M16.5 4.8a3.4 3.4 0 0 1 0 6.4M18 13.9c2.1.6 3.5 2.4 3.5 4.6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h7L10.5 22 20 10.5h-7Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.5 6.5h17M9 6.5V4h6v2.5"/><path d="M18.5 6.5 17.6 20a1.5 1.5 0 0 1-1.5 1.4H7.9a1.5 1.5 0 0 1-1.5-1.4L5.5 6.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5 20 3M16 7l3 3M13 10l3 3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></symbol>
+  <symbol id="i-bolt-d" viewBox="0 0 24 24"><path d="M4.5 3h7.2a8.7 8.7 0 0 1 0 17.4H4.5Z"/><path d="M9 8h2.6a3.8 3.8 0 0 1 0 7.6H9Z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"><svg class="ico"><use href="#i-bolt-d"/></svg></span>
+    <div class="brand-txt">
+      <b>DENNY AI HOLDINGS</b>
+      <span>AI가 만드는 새로운 미래</span>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="주요 메뉴">
+    <button class="tab is-active" data-view="home" role="tab" aria-selected="true"><svg class="ico"><use href="#i-home"/></svg><span>홈</span></button>
+    <button class="tab" data-view="company" role="tab" aria-selected="false"><svg class="ico"><use href="#i-building"/></svg><span>계열사</span></button>
+    <button class="tab" data-view="reports" role="tab" aria-selected="false"><svg class="ico"><use href="#i-file"/></svg><span>리포트</span><em class="tab-count" id="tabReportCount">0</em></button>
+    <button class="tab" data-view="settings" role="tab" aria-selected="false"><svg class="ico"><use href="#i-settings"/></svg><span>설정</span></button>
+  </nav>
+
+  <div class="hud">
+    <div class="hud-clock">
+      <b id="clockTime">--:--:--</b>
+      <span id="clockDate">----. --. --</span>
+    </div>
+    <div class="hud-cell status">
+      <i class="live-dot"></i>
+      <div><b id="hudStatus">시스템 정상 운영 중</b><span>실시간 운영</span></div>
+    </div>
+    <div class="hud-cell stat">
+      <div><b id="hudAgents">246</b><span>전체 에이전트</span></div>
+    </div>
+    <div class="hud-gauge" title="업무 진행률">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="gauge-bg" cx="22" cy="22" r="18"/>
+        <circle class="gauge-arc" id="gaugeArc" cx="22" cy="22" r="18"/>
+      </svg>
+      <div><b id="hudProgress">100%</b><span>업무 진행률</span></div>
+    </div>
+    <button class="icon-btn" id="lockBtn" title="화면 잠금" aria-label="화면 잠금"><svg class="ico"><use href="#i-lock"/></svg></button>
+  </div>
+</header>
+
+<div class="mode-strip" id="modeStrip">
+  <i class="mode-dot"></i>
+  <b id="modeLabel">데모 모드</b>
+  <span id="modeDesc">API 키를 연결하면 실제 AI가 응답합니다</span>
+  <button class="link-btn" id="modeGoSettings">API 연결하기<svg class="ico"><use href="#i-chev"/></svg></button>
+</div>
+
+<main class="views" id="views">
+
+  <!-- ───────────────── 홈 ───────────────── -->
+  <section class="view is-active" id="view-home" aria-label="본부 홈">
+    <div class="shell">
+
+      <aside class="rail rail-left">
+        <section class="panel dept-panel">
+          <button class="panel-head" id="deptAllBtn">
+            <span>6개 계열사 전체 보기</span><svg class="ico"><use href="#i-chev"/></svg>
+          </button>
+          <ul class="dept-list" id="deptList"></ul>
+        </section>
+
+        <section class="panel pulse-panel">
+          <div class="panel-head static"><span>부서 상태 펄스</span><i class="live-dot small"></i></div>
+          <div class="pulse-list" id="pulseList"></div>
+        </section>
+
+        <section class="panel mini-stats">
+          <div><span>오늘 산출물</span><b id="todayReports">0</b><em>건</em></div>
+          <div><span>작업 중</span><b id="activeAgents">0</b><em>/ 5</em></div>
+          <div><span>저장된 리포트</span><b id="queuedOrders">0</b><em>건</em></div>
+        </section>
+      </aside>
+
+      <section class="stage-col">
+        <section class="panel stage" id="stage">
+          <div class="stage-bg"></div>
+          <canvas id="globeCanvas"></canvas>
+          <div class="stage-top">
+            <span class="stage-tag"><svg class="ico"><use href="#i-bolt-d"/></svg>DENNY AI OFFICE</span>
+            <span class="stage-tag ghost"><i class="live-dot small"></i>6개 계열사 · 24시간 자동 운영</span>
+          </div>
+          <div class="stage-title">
+            <h1>DENNY AI OFFICE</h1>
+            <p>6개 계열사 · 에이전트 <b>246</b>명 · 오늘 <b id="stageTasks2">142</b>건 처리</p>
+          </div>
+          <div class="float-cards">
+            <div class="float-card f1"><span>전체 에이전트</span><b>246<em>명</em></b><i>24시간 자동 운영 중</i></div>
+            <div class="float-card f2"><span>오늘 처리 업무</span><b id="stageTasks">142<em>건</em></b><i>완료 · 검토 대기 포함</i></div>
+            <div class="float-card f3"><span>평균 응답</span><b>3.2<em>초</em></b><i>최근 1시간 기준</i></div>
+          </div>
+          <div class="stage-foot">
+            <div class="dept-pills" id="deptPills"></div>
+          </div>
+        </section>
+
+        <form class="panel orderbar" id="orderForm" autocomplete="off">
+          <div class="orderbar-head">
+            <span class="order-ico"><svg class="ico"><use href="#i-zap"/></svg></span>
+            <div>
+              <b>대표실 일괄 지시</b>
+              <span>한 번 입력하면 관련 계열사 에이전트가 동시에 작업하고 각자 리포트를 쌓습니다</span>
+            </div>
+          </div>
+          <div class="orderbar-body">
+            <input id="orderInput" type="text" placeholder="예: 이번 주 유튜브 3편 기획하고 블로그 카피까지 뽑아줘" />
+            <button class="btn primary" type="submit"><svg class="ico"><use href="#i-zap"/></svg>동시 실행</button>
+          </div>
+          <div class="routing" id="orderRouting">자동 배정: 지시를 입력하면 담당 에이전트가 표시됩니다</div>
+        </form>
+
+        <div class="agent-grid" id="agentGrid"></div>
+      </section>
+
+      <aside class="rail rail-right panel" id="cmdPanel" aria-label="작업 지휘 패널">
+        <div class="sheet-grip" id="sheetGrip"></div>
+        <div class="agent-head">
+          <div class="agent-head-top">
+            <span class="agent-avatar lg"><img id="agAvatar" alt="" /></span>
+            <div class="agent-id">
+              <b id="agName">김지은 대리</b>
+              <span id="agRole">콘텐츠기획팀 · DENNY Media</span>
+              <em id="agQuote">“세상에 더 좋은 콘텐츠를!”</em>
+            </div>
+            <span class="status-badge idle" id="agStatus"><i></i>대기 중</span>
+          </div>
+          <div class="rtabs" id="rtabs">
+            <button class="rtab is-active" data-pane="info">에이전트 정보</button>
+            <button class="rtab" data-pane="live">실시간 화면</button>
+            <button class="rtab" data-pane="hist">업무 이력</button>
+          </div>
+        </div>
+
+        <div class="agent-body">
+          <div class="pane is-active" id="paneInfo">
+            <dl class="info-rows">
+              <div><dt>소속</dt><dd id="infoDept">콘텐츠기획팀</dd></div>
+              <div><dt>전문성</dt><dd id="infoSpec">—</dd></div>
+              <div><dt>경력</dt><dd id="infoCareer">—</dd></div>
+            </dl>
+            <div class="work-block">
+              <div class="work-head"><span>현재 업무</span><b id="workPct">0%</b></div>
+              <p class="work-task" id="workTask">대기 중 — 지시를 기다리고 있습니다</p>
+              <div class="bar"><i id="workBar"></i></div>
+              <div class="work-meta"><span id="workStage">—</span><span id="workEta">—</span></div>
+            </div>
+            <div class="mini-log-head"><span>최근 로그</span><button class="link-btn" data-pane-jump="live">실시간 화면<svg class="ico"><use href="#i-chev"/></svg></button></div>
+            <div class="mini-log" id="miniLog"></div>
+            <div class="hist-head"><span>최근 업무 이력</span><em>최근 3건</em></div>
+            <ul class="hist-list" id="histList"></ul>
+          </div>
+
+          <div class="pane" id="paneLive">
+            <div class="live-screen">
+              <div class="live-bar"><span><i class="live-dot small"></i>LIVE</span><b id="liveAgent">김지은</b><em id="liveClock">--:--:--</em></div>
+              <div class="live-console" id="liveConsole"></div>
+              <div class="live-foot"><span id="liveStage">대기 중</span><b id="livePct">0%</b></div>
+              <div class="bar slim"><i id="liveBar"></i></div>
+            </div>
+            <div class="steps" id="liveSteps"></div>
+          </div>
+
+          <div class="pane" id="paneHist">
+            <ul class="hist-list full" id="histFull"></ul>
+          </div>
+        </div>
+
+        <form class="composer" id="cmdForm" autocomplete="off">
+          <div class="chips" id="chips"></div>
+          <div class="composer-row">
+            <textarea id="cmdInput" rows="2" placeholder="김지은 대리에게 업무를 지시하세요 (예: 경제 유튜브 훅 제목 5개)"></textarea>
+            <button class="btn primary send" type="submit" aria-label="지시 전송"><svg class="ico"><use href="#i-send"/></svg></button>
+          </div>
+          <div class="composer-hint"><span id="composerMode">데모 모드</span><span>Enter 전송 · Shift+Enter 줄바꿈</span></div>
+        </form>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ───────────────── 계열사 ───────────────── -->
+  <section class="view" id="view-company" aria-label="계열사" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">DENNY AI HOLDINGS</p>
+        <h1>6개 계열사</h1>
+        <p class="sub">계열사를 고르면 담당 에이전트의 지휘 패널로 바로 이동합니다.</p>
+      </div>
+      <div class="page-kpis">
+        <div><span>전체 에이전트</span><b>246</b></div>
+        <div><span>가동 계열사</span><b>6</b></div>
+        <div><span>오늘 산출물</span><b id="coToday">0</b></div>
+      </div>
+    </div>
+    <div class="company-grid" id="companyGrid"></div>
+  </section>
+
+  <!-- ───────────────── 리포트 ───────────────── -->
+  <section class="view" id="view-reports" aria-label="리포트" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">WORK OUTPUT</p>
+        <h1>리포트</h1>
+        <p class="sub">에이전트가 만든 결과물이 자동 저장됩니다. 이 브라우저에만 보관됩니다.</p>
+      </div>
+      <div class="page-kpis">
+        <div><span>전체 리포트</span><b id="repTotal">0</b></div>
+        <div><span>오늘</span><b id="repToday">0</b></div>
+        <div><span>데모 / 실제</span><b id="repMode">0 / 0</b></div>
+      </div>
+    </div>
+    <div class="reports-wrap">
+      <aside class="panel report-list">
+        <div class="rl-tools">
+          <select id="reportFilter" aria-label="에이전트 필터"></select>
+          <input id="reportSearch" type="search" placeholder="제목 검색" aria-label="리포트 검색" />
+        </div>
+        <ul class="rl-items" id="reportItems"></ul>
+      </aside>
+      <section class="panel report-detail" id="reportDetail"></section>
+    </div>
+  </section>
+
+  <!-- ───────────────── 설정 ───────────────── -->
+  <section class="view" id="view-settings" aria-label="설정" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">SYSTEM SETTINGS</p>
+        <h1>설정</h1>
+        <p class="sub">API 키는 이 브라우저(localStorage)에만 저장되고 외부 서버로 전송되지 않습니다.</p>
+      </div>
+    </div>
+    <div class="settings-grid">
+
+      <section class="panel set-card span2">
+        <h2><svg class="ico"><use href="#i-spark"/></svg>AI 연결 모드</h2>
+        <p class="set-desc">키를 넣지 않아도 데모 모드로 지시 → 진행률 → 로그 → 리포트 전 과정을 바로 확인할 수 있습니다.</p>
+        <div class="mode-cards" id="modeCards">
+          <label class="mode-card">
+            <input type="radio" name="aiMode" value="demo" />
+            <span class="mc-body"><b>데모 모드</b><em>키 없이 전체 흐름 체험 · 결과물은 내장 시뮬레이션</em></span>
+            <i class="mc-tick"><svg class="ico"><use href="#i-check"/></svg></i>
+          </label>
+          <label class="mode-card">
+            <input type="radio" name="aiMode" value="gemini" />
+            <span class="mc-body"><b>Google Gemini</b><em>무료 티어 지원 · 브라우저에서 직접 호출</em></span>
+            <i class="mc-tick"><svg class="ico"><use href="#i-check"/></svg></i>
+          </label>
+          <label class="mode-card">
+            <input type="radio" name="aiMode" value="openai" />
+            <span class="mc-body"><b>OpenAI 호환 API</b><em>OpenAI · Groq · Together 등 /v1 형식 엔드포인트</em></span>
+            <i class="mc-tick"><svg class="ico"><use href="#i-check"/></svg></i>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel set-card" id="geminiCard">
+        <h2><svg class="ico"><use href="#i-key"/></svg>Gemini API</h2>
+        <label class="field"><span>API 키</span>
+          <div class="input-wrap"><input id="geminiKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" /><button class="eye" type="button" data-eye="geminiKey">보기</button></div>
+        </label>
+        <label class="field"><span>모델</span>
+          <select id="geminiModel">
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </label>
+        <p class="hint">aistudio.google.com에서 무료로 발급할 수 있습니다.</p>
+      </section>
+
+      <section class="panel set-card" id="openaiCard">
+        <h2><svg class="ico"><use href="#i-terminal"/></svg>OpenAI 호환 API</h2>
+        <label class="field"><span>API 키</span>
+          <div class="input-wrap"><input id="oaiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" /><button class="eye" type="button" data-eye="oaiKey">보기</button></div>
+        </label>
+        <label class="field"><span>Base URL</span>
+          <input id="oaiBase" type="text" value="https://api.openai.com/v1" spellcheck="false" />
+        </label>
+        <label class="field"><span>모델</span>
+          <input id="oaiModel" type="text" value="gpt-4o-mini" spellcheck="false" />
+        </label>
+      </section>
+
+      <section class="panel set-card span2">
+        <div class="set-actions">
+          <button class="btn primary" id="saveSettings" type="button"><svg class="ico"><use href="#i-check"/></svg>저장</button>
+          <button class="btn ghost" id="testSettings" type="button"><svg class="ico"><use href="#i-refresh"/></svg>연결 테스트</button>
+          <button class="btn ghost danger" id="clearReports" type="button"><svg class="ico"><use href="#i-trash"/></svg>리포트·로그 초기화</button>
+          <span class="set-status" id="setStatus"></span>
+        </div>
+        <p class="hint">키는 브라우저 저장소에만 남습니다. 공용 PC에서는 사용 후 초기화하세요.</p>
+      </section>
+
+      <section class="panel set-card">
+        <h2><svg class="ico"><use href="#i-lock"/></svg>화면 잠금</h2>
+        <p class="set-desc">PIN 4자리로 화면을 잠급니다. 주소 끝에 <code>?k=7085</code>를 붙이면 바로 열립니다.</p>
+        <button class="btn ghost" id="lockNow" type="button"><svg class="ico"><use href="#i-lock"/></svg>지금 잠그기</button>
+      </section>
+
+      <section class="panel set-card">
+        <h2><svg class="ico"><use href="#i-users"/></svg>운영 정보</h2>
+        <dl class="info-rows tight">
+          <div><dt>에이전트</dt><dd>5명 (핵심) · 계열사 6개</dd></div>
+          <div><dt>저장 위치</dt><dd>이 브라우저 localStorage</dd></div>
+          <div><dt>검색 노출</dt><dd>차단 (noindex, nofollow)</dd></div>
+        </dl>
+      </section>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 DENNY AI HOLDINGS · DENNY AI OFFICE</span>
+  <span>AI가 만드는 새로운 미래 — 내부 운영 콘솔</span>
+</footer>
+
+<!-- 로그인/잠금 -->
+<div class="lock" id="lockScreen" hidden>
+  <div class="lock-card panel">
+    <span class="brand-mark big"><svg class="ico"><use href="#i-bolt-d"/></svg></span>
+    <h2>DENNY AI OFFICE</h2>
+    <p>DENNY AI HOLDINGS · 보안 접속</p>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-err" id="pinErr">PIN이 일치하지 않습니다</div>
+    <div class="pin-pad" id="pinPad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="clear" class="util">초기화</button><button data-k="0">0</button><button data-k="del" class="util">⌫</button>
+    </div>
+    <span class="lock-hint">4자리 PIN</span>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<button class="sheet-fab" id="sheetFab" hidden><svg class="ico"><use href="#i-terminal"/></svg>지휘 패널</button>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
