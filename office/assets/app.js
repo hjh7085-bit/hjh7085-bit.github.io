@@ -1498,6 +1498,7 @@ ${core}
     renderFloorCards();
     renderFloorList();
     renderThreadList();
+    if (focus && mqSheet.matches) openSheet();
   }
 
   /* ── 헤더 ───────────────────────────────────────────── */
