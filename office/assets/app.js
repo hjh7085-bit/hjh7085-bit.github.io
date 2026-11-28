@@ -576,7 +576,10 @@
      스레드 저장/조회
      ========================================================= */
   const threadById = (id) => S.threads.find(t => t.id === id);
-  function currentThread() { return threadById(S.threadId); }
+  function currentThread() {
+    const t = threadById(S.threadId);
+    return (t && t.agentId === S.selected) ? t : null;
+  }
   function threadsOf(agentId) { return S.threads.filter(t => t.agentId === agentId); }
 
   function createThread(agentId, instruction) {
@@ -1374,13 +1377,16 @@ ${core}
     if (!ids.length) { toast('동시 실행할 에이전트를 선택하세요', 'err'); return; }
     toast(`${ids.length}명 동시 가동 — 스레드가 각각 열립니다`, 'ok');
     const first = ids[0];
-    selectAgent(first);
-    const jobs = ids.map(id => {
-      const th = createThread(id, instruction);
-      return runTurn(th, instruction, { silent: true });
-    });
+    const threads = ids.map(id => createThread(id, instruction));
+    // 마지막에 만든 스레드가 아니라 첫 담당자의 스레드를 패널에 남긴다
+    S.selected = first;
+    S.floor = A(first).floor;
+    S.threadId = threads[0].id;
+    if (B()) B().setSelected(first);
+    renderPanel();
+    renderFloorCards();
     setPane('thread');
-    await Promise.all(jobs);
+    await Promise.all(threads.map(th => runTurn(th, instruction, { silent: true })));
     toast('일괄 지시 완료 · 리포트 탭에서 스레드를 확인하세요', 'ok');
   }
 
