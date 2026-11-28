@@ -217,8 +217,9 @@ em{font-style:normal}
 
 /* ── 우측: 스캔 · 목록 ── */
 .side{display:flex;flex-direction:column;gap:10px;position:sticky;top:64px;max-height:calc(100vh - 78px)}
-.side .sheet{flex:0 0 auto}
-.side .preview{max-height:min(150px,18vh)}
+.side > .scan,.side > .tabs,.side > .qbox,.side > .sheet{flex:0 0 auto}
+.side .list{flex:1 1 auto;min-height:140px}
+.side .preview{max-height:min(124px,15vh)}
 .scan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
 .scan-head{display:flex;align-items:center;gap:10px}
 .scan-tt{display:flex;flex-direction:column;gap:2px;min-width:0}
