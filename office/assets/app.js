@@ -15,6 +15,19 @@
   const LS_SET = 'denny.office.settings.v2';
   const LS_UNLOCK = 'denny.office.unlocked';
 
+  /* ── AI 연결 기본값 ─────────────────────────────────── */
+  const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta';
+  // Gemini는 모델 세대 교체가 잦다. 버전을 고정하면 404가 나므로 '최신 Flash' 별칭을 기본값으로 쓴다.
+  const DEFAULT_SETTINGS = {
+    mode: 'demo',
+    geminiKey: '', geminiModel: 'gemini-flash-latest',
+    oaiKey: '', oaiBase: 'https://api.openai.com/v1', oaiModel: 'gpt-4o-mini'
+  };
+  // 드롭다운 추천 순서 (앞쪽이 우선)
+  const GEMINI_MODEL_PREF = ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.7-flash'];
+  // 서비스가 종료되어 404가 나는 구버전 — 저장된 값이면 새 기본값으로 바꾼다
+  const GEMINI_RETIRED = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-2.0-flash-lite', 'gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-pro'];
+
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -33,11 +46,9 @@
     orderSel: new Set(),
     orderTouched: false,
     agents: {},
-    settings: {
-      mode: 'demo',
-      geminiKey: '', geminiModel: 'gemini-2.5-flash',
-      oaiKey: '', oaiBase: 'https://api.openai.com/v1', oaiModel: 'gpt-4o-mini'
-    }
+    settings: Object.assign({}, DEFAULT_SETTINGS),
+    geminiModels: [],
+    geminiLoadedFor: ''
   };
   Object.keys(AGENTS).forEach(id => {
     S.agents[id] = { status: 'idle', progress: 0, stageIndex: 0, task: '', logs: [], startedAt: 0, timer: null, error: null, reportId: null };
@@ -56,12 +67,188 @@
       const s = JSON.parse(localStorage.getItem(LS_SET) || 'null');
       if (s && typeof s === 'object') S.settings = Object.assign(S.settings, s);
     } catch (e) { /* noop */ }
+    // 예전에 저장된 gemini-2.5-flash 등은 API에서 404가 나므로 새 기본 모델로 옮긴다
+    if (!S.settings.geminiModel || GEMINI_RETIRED.indexOf(S.settings.geminiModel) >= 0) {
+      S.settings.geminiModel = DEFAULT_SETTINGS.geminiModel;
+      saveSettings();
+    }
   }
   function saveReports() {
     try { localStorage.setItem(LS_REP, JSON.stringify(S.reports.slice(0, 300))); } catch (e) { /* quota */ }
   }
   function saveSettings() {
     try { localStorage.setItem(LS_SET, JSON.stringify(S.settings)); } catch (e) { /* noop */ }
+  }
+
+  /* ── Gemini 모델 자동 감지 ───────────────────────────── */
+  // 가용 모델 정렬: 별칭·최신 Flash → 3.8 Flash → 3.5 Flash-Lite → 기타 flash → 나머지 gemini
+  function modelRank(m) {
+    const i = GEMINI_MODEL_PREF.indexOf(m);
+    if (i >= 0) return i;
+    return /flash/i.test(m) ? 10 : 20;
+  }
+  function modelFreshness(m) {
+    let v = 0;
+    if (/-latest$/.test(m)) v += 1000;
+    const hit = m.match(/gemini-(\d+)(?:\.(\d+))?/);
+    if (hit) v += Number(hit[1]) * 100 + Number(hit[2] || 0);
+    if (/lite/.test(m)) v -= 20;
+    return v;
+  }
+  function sortGeminiModels(list) {
+    const out = [];
+    (list || []).forEach(m => { if (m && out.indexOf(m) < 0) out.push(m); });
+    return out.sort((a, b) => modelRank(a) - modelRank(b) || modelFreshness(b) - modelFreshness(a) || a.localeCompare(b));
+  }
+
+  async function fetchGeminiModels(key) {
+    if (!key) throw new Error('Gemini API 키를 먼저 입력하세요');
+    const res = await fetch(`${GEMINI_API}/models?key=${encodeURIComponent(key)}&pageSize=1000`, { method: 'GET' });
+    const txt = await res.text();
+    let j = null; try { j = JSON.parse(txt); } catch (e) { /* noop */ }
+    if (!res.ok) {
+      const why = (j && j.error && j.error.message) || txt;
+      throw new Error(`모델 목록을 불러오지 못했습니다 (${res.status}) · ${short(why, 120)}`);
+    }
+    const models = ((j && j.models) || [])
+      .filter(m => m && typeof m.name === 'string'
+        && /^models\/gemini/i.test(m.name)
+        && Array.isArray(m.supportedGenerationMethods)
+        && m.supportedGenerationMethods.indexOf('generateContent') >= 0)
+      .map(m => m.name.replace(/^models\//, ''));
+    return sortGeminiModels(models);
+  }
+
+  function setGeminiHint(msg, kind) {
+    const el = $('#geminiModelHint');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'hint' + (kind ? ' ' + kind : '');
+  }
+
+  // 드롭다운을 모델 목록으로 채운다 (models가 없으면 기본 추천 목록)
+  function applyGeminiModelOptions(models, opts) {
+    const sel = $('#geminiModel');
+    if (!sel) return null;
+    if (models && models.length) S.geminiModels = models.slice();
+    const list = (models && models.length)
+      ? models.slice()
+      : (S.geminiModels.length ? S.geminiModels.slice() : GEMINI_MODEL_PREF.slice());
+    const keep = (opts && opts.select) || S.settings.geminiModel || DEFAULT_SETTINGS.geminiModel;
+    if (list.indexOf(keep) < 0) list.unshift(keep);
+    sel.innerHTML = list.map(m =>
+      `<option value="${esc(m)}">${esc(m)}${m === DEFAULT_SETTINGS.geminiModel ? ' · 권장' : ''}</option>`).join('');
+    sel.value = list.indexOf(keep) >= 0 ? keep : list[0];
+    return sel.value;
+  }
+
+  // 모델을 설정·저장소·화면 어디서든 같은 값으로 맞춘다
+  function useGeminiModel(model, msg) {
+    if (!model) return;
+    S.settings.geminiModel = model;
+    saveSettings();
+    const sel = $('#geminiModel');
+    if (sel) {
+      const has = Array.from(sel.options).some(o => o.value === model);
+      if (!has) {
+        const o = document.createElement('option');
+        o.value = model; o.textContent = model;
+        sel.appendChild(o);
+      }
+      sel.value = model;
+    }
+    updateModeStrip();
+    if (msg) toast(msg, 'ok');
+  }
+
+  async function loadGeminiModels() {
+    const btn = $('#geminiLoadModels');
+    const key = (($('#geminiKey') || {}).value || '').trim() || S.settings.geminiKey;
+    if (!key) { setGeminiHint('Gemini API 키를 먼저 입력하세요', 'err'); return []; }
+    if (keyLooksOpenAI(key)) {
+      setGeminiHint('이 칸에는 OpenAI 키(sk-…)가 들어 있습니다. Gemini 키는 AIza로 시작합니다.', 'err');
+      return [];
+    }
+    if (btn) btn.disabled = true;
+    setGeminiHint('사용 가능한 모델을 불러오는 중…', '');
+    try {
+      const list = await fetchGeminiModels(key);
+      S.geminiLoadedFor = key;
+      if (!list.length) {
+        setGeminiHint('이 키로 쓸 수 있는 Gemini 모델을 찾지 못했습니다', 'err');
+        return [];
+      }
+      const keep = list.indexOf(S.settings.geminiModel) >= 0 ? S.settings.geminiModel : list[0];
+      applyGeminiModelOptions(list, { select: keep });
+      if (keep !== S.settings.geminiModel) useGeminiModel(keep);
+      setGeminiHint(`${list.length}개 모델을 불러왔습니다 · 사용 모델 ${keep}`, 'ok');
+      return list;
+    } catch (e) {
+      const msg = String((e && e.message) || e);
+      const bad = /API key not valid|API_KEY_INVALID|400|403/.test(msg);
+      setGeminiHint(bad ? `${msg} · 키를 다시 확인하세요 (AIza로 시작하는 Google AI Studio 키)` : msg, 'err');
+      return [];
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  /* ── API 키 형식 감지 ───────────────────────────────── */
+  function keyLooksOpenAI(k) { return /^sk-[A-Za-z0-9_-]{6,}/.test(String(k || '').trim()); }
+  function keyLooksGemini(k) { return /^AIza[0-9A-Za-z_-]{10,}/.test(String(k || '').trim()); }
+  function geminiKeyIssue(s) {
+    const k = String(s.geminiKey || '').trim();
+    if (!k) {
+      return String(s.oaiKey || '').trim()
+        ? 'Gemini 키 칸이 비어 있습니다. 아래 OpenAI 칸의 키로 연결하려면 모드를 "OpenAI 호환 API"로 바꿔 주세요.'
+        : 'Gemini API 키를 먼저 입력하세요';
+    }
+    if (keyLooksOpenAI(k)) {
+      return 'Gemini 칸에 OpenAI 키(sk-…)가 들어 있습니다. Gemini 모드는 AIza로 시작하는 Google AI Studio 키가 필요합니다. OpenAI 키라면 아래 OpenAI 칸에 넣고 모드를 "OpenAI 호환 API"로 바꿔 주세요.';
+    }
+    return '';
+  }
+  function openaiKeyIssue(s) {
+    const k = String(s.oaiKey || '').trim();
+    if (!k) {
+      return String(s.geminiKey || '').trim()
+        ? 'OpenAI 칸이 비어 있습니다. 위 Gemini 키로 연결하려면 모드를 "Google Gemini"로 바꿔 주세요.'
+        : 'API 키를 먼저 입력하세요';
+    }
+    if (keyLooksGemini(k)) {
+      return 'OpenAI 칸에 Gemini 키(AIza…)가 들어 있습니다. 모드를 "Google Gemini"로 바꾸고 위 Gemini 칸에 넣어 주세요.';
+    }
+    return '';
+  }
+
+  // 모델이 없어졌을 때(404 등) 판별
+  function looksModelMissing(status, txt) {
+    if (status === 404) return true;
+    return /is not found|not found for API version|is not supported|does not exist|no longer available|unsupported model/i.test(String(txt || ''));
+  }
+
+  async function geminiCall(model, key, payload) {
+    const url = `${GEMINI_API}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const txt = await res.text();
+    return { res, txt };
+  }
+
+  // 404가 나면 사용 가능한 모델을 조회해 1순위 모델로 갈아끼운다
+  async function healGeminiModel(key, tried) {
+    if (!key) return null;
+    let list;
+    try { list = await fetchGeminiModels(key); } catch (e) { return null; }
+    if (!list.length) return null;
+    const pick = list.filter(m => (tried || []).indexOf(m) < 0)[0] || null;
+    if (!pick) return null;
+    applyGeminiModelOptions(list, { select: pick });
+    useGeminiModel(pick);
+    return pick;
   }
 
   /* ── 토스트 ─────────────────────────────────────────── */
@@ -418,18 +605,28 @@
       : `업무 지시: ${instruction}\n\n요구사항:\n- 한국어 마크다운으로 작성하고 첫 줄은 "# 제목"으로 시작\n- 인사말·자기소개·메타 설명 금지\n- 표 1개 이상, 목록 2개 이상 포함\n- 900~1400자\n- 마지막 섹션은 "## 다음 액션"으로 하고 항목 2개`;
 
     if (s.mode === 'gemini') {
-      if (!s.geminiKey) throw new Error('Gemini API 키가 없습니다. 설정에서 입력하세요.');
-      const model = encodeURIComponent(s.geminiModel || 'gemini-2.5-flash');
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(s.geminiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: sys }] },
-          contents: [{ role: 'user', parts: [{ text: user }] }],
-          generationConfig: { temperature: 0.85, maxOutputTokens: maxTokens }
-        })
-      });
-      const txt = await res.text();
+      const issue = geminiKeyIssue(s);
+      if (issue) throw new Error(issue);
+      const payload = {
+        system_instruction: { parts: [{ text: sys }] },
+        contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: { temperature: 0.85, maxOutputTokens: maxTokens }
+      };
+      let model = s.geminiModel || DEFAULT_SETTINGS.geminiModel;
+      let r = await geminiCall(model, s.geminiKey, payload);
+      // ── 404 자동 폴백: 이 키로 쓸 수 있는 모델을 찾아 1회 재시도 ──
+      if (!r.res.ok && looksModelMissing(r.res.status, r.txt)) {
+        const first = model;
+        addLog(id, `모델 ${first} 사용 불가(${r.res.status}) · 사용 가능 모델 조회 중`, 'err');
+        const next = await healGeminiModel(s.geminiKey, [first]);
+        if (next) {
+          model = next;
+          addLog(id, `모델 자동 전환 · ${first} → ${next}`, 'sys');
+          r = await geminiCall(model, s.geminiKey, payload);
+          if (r.res.ok) toast(`모델을 ${next}(으)로 자동 전환했습니다`, 'ok');
+        }
+      }
+      const res = r.res, txt = r.txt;
       if (!res.ok) throw new Error(`Gemini ${res.status} · ${short(txt, 160)}`);
       let j; try { j = JSON.parse(txt); } catch (e) { throw new Error('Gemini 응답을 해석할 수 없습니다'); }
       const out = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [])
@@ -782,7 +979,8 @@
     const radio = $(`input[name="aiMode"][value="${s.mode}"]`);
     if (radio) radio.checked = true;
     $('#geminiKey').value = s.geminiKey || '';
-    $('#geminiModel').value = s.geminiModel || 'gemini-2.5-flash';
+    applyGeminiModelOptions(null, { select: s.geminiModel || DEFAULT_SETTINGS.geminiModel });
+    if (s.geminiKey && !S.geminiLoadedFor) setGeminiHint('키가 저장되어 있습니다. [내 키로 사용 가능 모델 불러오기]로 지금 쓸 수 있는 모델을 확인할 수 있습니다.', '');
     $('#oaiKey').value = s.oaiKey || '';
     $('#oaiBase').value = s.oaiBase || 'https://api.openai.com/v1';
     $('#oaiModel').value = s.oaiModel || 'gpt-4o-mini';
@@ -830,16 +1028,30 @@
   async function testConnection() {
     readSettings();
     if (S.settings.mode === 'demo') { setStatus('데모 모드는 연결 테스트가 필요 없습니다', ''); return; }
+    // 키 형식·모드 짝이 맞지 않으면 호출 전에 먼저 짚어 준다
+    const issue = S.settings.mode === 'gemini' ? geminiKeyIssue(S.settings) : openaiKeyIssue(S.settings);
+    if (issue) {
+      setStatus(issue, 'err');
+      if (S.settings.mode === 'gemini') setGeminiHint(issue, 'err');
+      toast('키 형식과 모드를 확인하세요', 'err');
+      return;
+    }
     const key = S.settings.mode === 'gemini' ? S.settings.geminiKey : S.settings.oaiKey;
     if (!key) { setStatus('API 키를 먼저 입력하세요', 'err'); return; }
     setStatus('연결 확인 중…', '');
+    const before = S.settings.geminiModel;
     try {
       const t0 = Date.now();
-      const out = await callAI('ji_eun', '연결 테스트', { test: true, maxTokens: 32 });
-      setStatus(`연결 성공 · ${(Date.now() - t0) / 1000}s · "${short(out.replace(/\n/g, ' '), 30)}"`, 'ok');
+      const out = await callAI('ji_eun', '연결 테스트', { test: true, maxTokens: 512 });
+      const sec = ((Date.now() - t0) / 1000).toFixed(1);
+      const swapped = S.settings.mode === 'gemini' && S.settings.geminiModel !== before
+        ? ` · 모델 ${S.settings.geminiModel} 자동 전환` : '';
+      setStatus(`연결 성공 · ${sec}s${S.settings.mode === 'gemini' ? ` · ${S.settings.geminiModel}` : ''} · "${short(out.replace(/\n/g, ' '), 30)}"${swapped}`, 'ok');
+      if (S.settings.mode === 'gemini') setGeminiHint(`연결 성공 · 사용 모델 ${S.settings.geminiModel}`, 'ok');
       toast('API 연결에 성공했습니다', 'ok');
     } catch (e) {
-      setStatus('연결 실패 · ' + short(e.message, 90), 'err');
+      setStatus('연결 실패 · ' + short(e.message, 120), 'err');
+      if (S.settings.mode === 'gemini') setGeminiHint('연결 실패 · ' + short(e.message, 140), 'err');
       toast('연결 실패: ' + short(e.message, 70), 'err');
     }
   }
@@ -847,8 +1059,12 @@
   function saveSettingsUI() {
     readSettings();
     if (S.settings.mode !== 'demo') {
-      const key = S.settings.mode === 'gemini' ? S.settings.geminiKey : S.settings.oaiKey;
-      if (!key) { setStatus('선택한 모드의 API 키를 입력하세요', 'err'); return; }
+      const issue = S.settings.mode === 'gemini' ? geminiKeyIssue(S.settings) : openaiKeyIssue(S.settings);
+      if (issue) {
+        setStatus(issue, 'err');
+        if (S.settings.mode === 'gemini') setGeminiHint(issue, 'err');
+        return;
+      }
     }
     saveSettings();
     updateModeStrip();
@@ -1122,6 +1338,25 @@
 
     $('#saveSettings').addEventListener('click', saveSettingsUI);
     $('#testSettings').addEventListener('click', testConnection);
+    const loadBtn = $('#geminiLoadModels');
+    if (loadBtn) loadBtn.addEventListener('click', () => { readSettings(); loadGeminiModels(); });
+    // 키를 붙여넣거나 칸을 벗어나면 한 번 자동으로 모델 목록을 받아 온다
+    const gk = $('#geminiKey');
+    if (gk) {
+      const autoLoad = () => {
+        const v = gk.value.trim();
+        if (v.length < 20 || v === S.geminiLoadedFor) return;
+        if (keyLooksOpenAI(v)) {
+          setGeminiHint('이 칸에는 OpenAI 키(sk-…)가 들어 있습니다. Gemini 키는 AIza로 시작합니다.', 'err');
+          return;
+        }
+        S.settings.geminiKey = v;
+        saveSettings();
+        loadGeminiModels();
+      };
+      gk.addEventListener('paste', () => setTimeout(autoLoad, 80));
+      gk.addEventListener('blur', autoLoad);
+    }
     $$('input[name="aiMode"]').forEach(r => r.addEventListener('change', () => {
       readSettings(); saveSettings(); updateModeStrip();
       setStatus('모드를 ' + (S.settings.mode === 'demo' ? '데모' : S.settings.mode === 'gemini' ? 'Gemini' : 'OpenAI 호환') + '로 바꿨습니다', 'ok');

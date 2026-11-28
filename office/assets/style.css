@@ -468,6 +468,9 @@ ul{list-style:none}
 .eye{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--dim);font-size:9.5px}
 .eye:hover{color:#7fd8f5}
 .hint{margin:0;font-size:9.5px;color:var(--dim);line-height:1.6}
+.hint.ok{color:#86efac}
+.hint.err{color:#fca5a5}
+.model-load{margin:2px 0 0;width:100%;justify-content:center;white-space:normal;text-align:center;line-height:1.5}
 .hint code{background:rgba(56,189,248,.14);padding:1px 5px;border-radius:5px;color:#9fe6ff;font-size:9.5px}
 .set-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .set-status{font-size:10.5px;color:var(--dim);margin-left:2px}
