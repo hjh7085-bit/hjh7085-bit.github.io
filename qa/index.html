@@ -14,11 +14,9 @@
 <!-- ─────────────────────────── 잠금 화면 ─────────────────────────── -->
 <div id="gate" class="gate">
   <div class="gate-card">
-    <div class="mark" aria-hidden="true">
-      <span class="ring r1"></span><span class="ring r2"></span><span class="dot"></span>
-    </div>
+    <div class="mark" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="dot"></span></div>
     <h1>DENNY STUDIO <em>QA</em></h1>
-    <p class="gate-sub">유튜브 완성본 검수 콘솔 · 전용</p>
+    <p class="gate-sub">완성본 원클릭 검수 콘솔 · 전용</p>
     <form id="gateForm" autocomplete="off">
       <label class="sr" for="pinInput">접근 PIN</label>
       <input id="pinInput" class="pin" type="tel" inputmode="numeric" maxlength="12" placeholder="PIN" autocomplete="off">
@@ -35,117 +33,150 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true"><i></i></span>
-      <div class="brand-txt">
-        <b>DENNY STUDIO QA</b>
-        <small>완성본 검수 콘솔</small>
-      </div>
+      <div class="brand-txt"><b>DENNY STUDIO QA</b><small>완성본 검수 콘솔</small></div>
     </div>
 
-    <div class="topbar-tools">
-      <div class="epick">
-        <label class="sr" for="epSelect">회차</label>
-        <select id="epSelect"></select>
+    <div class="tb-tools">
+      <label class="sr" for="epSelect">회차</label>
+      <select id="epSelect" class="sel"></select>
+
+      <button id="btnScan" class="btn scan">🔍 의심 구간 자동 스캔</button>
+
+      <div class="modes" role="group" aria-label="재생 모드">
+        <button data-mode="clip" class="on" title="의심 구간 30초 집중 검수">30초 집중</button>
+        <button data-mode="full" title="풀영상 전체 재생">풀영상</button>
       </div>
-      <button id="btnImport" class="btn ghost" title="다른 회차 JSON 불러오기">
-        <span>JSON</span>
-      </button>
+
+      <a id="btnDrive" class="btn ghost" target="_blank" rel="noopener" hidden>📁 드라이브 최종본</a>
       <button id="btnSettings" class="btn ghost icon" title="설정" aria-label="설정">⚙</button>
       <button id="btnLock" class="btn ghost icon" title="잠금" aria-label="잠금">🔒</button>
-      <input id="fileInput" type="file" accept="application/json,.json" hidden>
     </div>
   </header>
 
-  <main>
-    <!-- 대시보드 -->
-    <section class="dash" aria-label="대시보드">
-      <div class="kpi">
-        <span class="kpi-k">회차</span>
-        <b id="kpiTitle" class="kpi-title">—</b>
-        <span id="kpiMeta" class="kpi-sub">—</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-k">총 길이</span>
-        <b id="kpiLen" class="kpi-num">—</b>
-        <span id="kpiSpec" class="kpi-sub">—</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-k">자동 일치율</span>
-        <b id="kpiMatch" class="kpi-num gold">—</b>
-        <span class="kpi-sub">STT ↔ 자막 자동 대조</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-k">의심 구간</span>
-        <b id="kpiItems" class="kpi-num">—</b>
-        <span id="kpiItemsSub" class="kpi-sub">—</span>
-      </div>
-      <div class="kpi prog">
-        <span class="kpi-k">검수 진행률</span>
-        <b id="kpiProg" class="kpi-num">0%</b>
-        <div class="bar"><i id="progBar"></i></div>
-        <span id="kpiProgSub" class="kpi-sub">0 / 0</span>
-      </div>
-    </section>
+  <main class="main">
 
-    <!-- 11대 공통 기준 -->
-    <section class="rules-wrap" aria-label="11대 공통 기준">
-      <div class="rules-head">
-        <h2><span class="dotc"></span> 11대 공통 제작 기준 <em>자동 체크</em></h2>
-        <span id="rulesSum" class="rules-sum">—</span>
-      </div>
-      <button id="rulesToggle" class="rules-toggle">11개 기준 전체 보기 ▾</button>
-      <div id="rules" class="rules"></div>
-      <p id="ruleDetail" class="rule-detail">배지를 누르면 판정 근거가 표시됩니다.</p>
-    </section>
+    <!-- ── 좌: 실제 영상 플레이어 + 실시간 자막 + 원클릭 판정 ── -->
+    <section class="stage" aria-label="영상 검수">
 
-    <!-- 작업 영역 -->
-    <section class="workspace">
-      <div class="list-col">
-        <div class="toolbar">
-          <div class="tabs" role="tablist">
-            <button class="tab on" data-filter="all" role="tab">전체 <i id="cAll">0</i></button>
-            <button class="tab" data-filter="suspect" role="tab">🔴 불일치·의심 <i id="cSus">0</i></button>
-            <button class="tab" data-filter="chapter" role="tab">🟡 소제목·전환 <i id="cCh">0</i></button>
-            <button class="tab" data-filter="fix" role="tab">✏️ 수정 요청 <i id="cFix">0</i></button>
-            <button class="tab" data-filter="done" role="tab">✅ 확인 완료 <i id="cDone">0</i></button>
+      <div class="player" id="player">
+        <div class="vidwrap" id="vidwrap">
+          <video id="video" playsinline preload="metadata" poster=""></video>
+          <div id="vidMsg" class="vidmsg">영상을 불러오는 중…</div>
+          <div class="vidtags">
+            <span id="modeBadge" class="vtag">30초 집중</span>
+            <span id="itemBadge" class="vtag gold" hidden>1 / 28</span>
           </div>
-          <div class="searchbox">
-            <span aria-hidden="true">⌕</span>
-            <label class="sr" for="q">검색</label>
-            <input id="q" type="search" placeholder="키워드 · 타임코드(예: 07:35)">
-          </div>
+          <button id="bigPlay" class="bigplay" aria-label="재생" hidden>▶</button>
         </div>
 
-        <div id="list" class="list"></div>
-        <div id="empty" class="empty" hidden>조건에 맞는 구간이 없습니다.</div>
+        <!-- 지금 재생 중인 음성 타이밍의 자막만 -->
+        <div class="livecap" id="livecap">
+          <div class="lc-meta">
+            <span id="lcSpk" class="lc-spk">대기</span>
+            <span id="lcTime" class="lc-time">00:00.0 – 00:00.0</span>
+            <span id="lcFlag" class="lc-flag" hidden>⚠️ 의심 지점</span>
+            <span id="lcRate" class="lc-rate"></span>
+          </div>
+          <div class="lc-body" id="lcBody">재생을 시작하면 지금 나오는 음성의 자막만 표시됩니다.</div>
+          <div class="lc-sub" id="lcSub"></div>
+        </div>
+
+        <div class="ctrls">
+          <button id="btnPlay" class="cbtn play" aria-label="재생 / 일시정지">▶</button>
+          <button class="cbtn" data-seek="-3" title="-3초">⟲3</button>
+          <button class="cbtn" data-seek="3" title="+3초">3⟳</button>
+          <div class="bar">
+            <div class="bar-track" id="barTrack" role="slider" tabindex="0" aria-label="재생 위치"><i id="barFill"></i><b id="barHead"></b></div>
+            <div class="bar-lab">
+              <span id="tNow">00:00</span><span id="tEnd" class="dim">/ 00:30</span>
+              <em id="tFull">본편 00:00</em>
+            </div>
+          </div>
+          <div class="rates" role="group" aria-label="배속">
+            <button data-rate="1" class="on">1.0x</button><button data-rate="1.25">1.25x</button>
+            <button data-rate="1.5">1.5x</button><button data-rate="2">2x</button>
+          </div>
+          <button id="btnLoop" class="cbtn" title="30초 구간 반복" aria-pressed="false">🔁</button>
+          <button id="btnExtend" class="cbtn wide" title="30초 제한 해제">풀영상 이어보기</button>
+        </div>
+
+        <div class="verdict">
+          <button class="vb ok" data-v="ok">✓ 이상 없음 <kbd>1</kbd></button>
+          <button class="vb fix" data-v="fix">✏️ 수정 필요 <kbd>2</kbd></button>
+          <button class="vb mark" data-v="mark">📍 지금 구간 찍기 <kbd>M</kbd></button>
+          <label class="an"><input type="checkbox" id="autoNext" checked><span>자동 넘김</span></label>
+        </div>
       </div>
 
-      <aside class="rail">
-        <div class="rail-card">
-          <h3>수정 지시서</h3>
-          <p class="rail-sub">‘수정 필요’로 표시한 구간만 타임코드 순으로 정리됩니다.</p>
+      <div class="under">
+        <section class="rules" id="rulesWrap" aria-label="11대 공통 제작 기준">
+          <button class="rules-line" id="rulesToggle" aria-expanded="false">
+            <span class="rl-k">11대 제작 기준</span>
+            <span class="rl-sum" id="rulesSum">—</span>
+            <span class="rl-arrow">▾</span>
+          </button>
+          <div class="rules-body" id="rules" hidden></div>
+          <p id="ruleDetail" class="rule-detail" hidden></p>
+        </section>
+
+        <section class="sheet" aria-label="수정 지시서">
+          <div class="sheet-head">
+            <h3>수정 지시서 <span id="fixCount" class="cnt">0</span></h3>
+            <span id="sheetHint" class="sheet-hint">수정 필요로 찍은 구간만 타임코드 순으로 모입니다.</span>
+          </div>
           <pre id="fixPreview" class="preview">아직 수정 요청이 없습니다.</pre>
-          <div class="rail-actions">
-            <button id="btnCopy" class="btn primary wide">📋 수정 지시서 복사</button>
-            <button id="btnJson" class="btn ghost wide">💾 검수 결과 JSON 저장</button>
+          <div class="sheet-btns">
+            <button id="btnCopy" class="btn primary">📋 지시서 복사</button>
+            <button id="btnDriveSend" class="btn drive">📤 드라이브로 보내기</button>
+            <button id="btnJson" class="btn ghost">💾 JSON 저장</button>
           </div>
-        </div>
-        <div class="rail-card">
-          <h3>단축키</h3>
-          <ul class="keys">
-            <li><kbd>J</kbd><kbd>K</kbd> 다음 / 이전 구간</li>
-            <li><kbd>Space</kbd> 선택 구간 재생·정지</li>
-            <li><kbd>1</kbd> 확인 완료 · <kbd>2</kbd> 수정 필요</li>
-            <li><kbd>N</kbd> 구간 직접 추가</li>
-          </ul>
-        </div>
-      </aside>
+        </section>
+      </div>
     </section>
+
+    <!-- ── 우: 스캔 결과 · 의심 구간 점프 목록 ── -->
+    <aside class="side" aria-label="의심 구간">
+      <div class="scan" id="scan">
+        <div class="scan-head">
+          <div class="scan-tt">
+            <b id="scanTitle">의심 구간 스캔</b>
+            <span id="scanSub">자막 695블록 · 발화 대조 대기</span>
+          </div>
+          <button id="btnScan2" class="btn scan sm">🔍 스캔</button>
+        </div>
+        <div class="scan-prog" id="scanProg" hidden><div class="spbar"><i id="spfill"></i></div><span id="scanStep">…</span></div>
+        <div class="scan-stats" id="scanStats" hidden>
+          <div><b id="stSus">0</b><span>의심·불일치</span></div>
+          <div><b id="stCh">0</b><span>소제목</span></div>
+          <div><b id="stFix">0</b><span>내 수정</span></div>
+          <div><b id="stDone">0</b><span>판정</span></div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab on" data-filter="sus" role="tab">🔴 의심 <i id="cSus">0</i></button>
+        <button class="tab" data-filter="chapter" role="tab">🟡 소제목 <i id="cCh">0</i></button>
+        <button class="tab" data-filter="fix" role="tab">✏️ 내 수정 <i id="cFix">0</i></button>
+        <button class="tab" data-filter="all" role="tab">전체 <i id="cAll">0</i></button>
+      </div>
+
+      <div class="list" id="list">
+        <div class="list-empty" id="listEmpty">
+          <p>🔍 <b>의심 구간 자동 스캔</b>을 누르면<br>영상에서 바로 확인할 곳만 추려냅니다.</p>
+        </div>
+      </div>
+
+      <div class="qbox">
+        <label class="sr" for="q">검색</label>
+        <input id="q" type="search" placeholder="키워드 · 타임코드(예: 07:35)">
+      </div>
+    </aside>
   </main>
 
   <div class="mobilebar">
-    <button id="mBtnAdd" class="btn ghost">＋ 구간</button>
-    <button id="mBtnCopy" class="btn primary">📋 지시서 복사</button>
-    <button id="mBtnJson" class="btn ghost">💾 JSON</button>
+    <button id="mScan" class="btn scan sm">🔍 스캔</button>
+    <button id="mCopy" class="btn primary">📋 복사</button>
+    <button id="mDrive" class="btn drive">📤 드라이브</button>
   </div>
 </div>
 
@@ -153,62 +184,36 @@
 <div id="modal" class="modal" hidden>
   <div class="modal-bg" data-close></div>
 
-  <!-- 이미지 -->
-  <div id="mImage" class="modal-body imgbody" hidden>
-    <button class="x" data-close aria-label="닫기">✕</button>
-    <img id="bigImg" alt="구간 스틸컷">
-    <div id="imgCap" class="imgcap"></div>
-  </div>
-
-  <!-- 구간 추가 -->
-  <div id="mAdd" class="modal-body" hidden>
-    <button class="x" data-close aria-label="닫기">✕</button>
-    <h3>구간 직접 추가</h3>
-    <p class="m-sub">자동 탐지 외에 직접 확인할 지점을 추가합니다. 이 목록은 이 기기에 저장됩니다.</p>
-    <div class="form">
-      <label>타임코드 <input id="addTc" placeholder="03:06" inputmode="numeric" maxlength="8"></label>
-      <label>화자
-        <select id="addSpk">
-          <option value="F">👩 여성</option>
-          <option value="M">👨 남성</option>
-        </select>
-      </label>
-      <label>이슈 유형
-        <select id="addType">
-          <option>음성-자막 불일치</option>
-          <option>자막 오타·띄어쓰기</option>
-          <option>음성 컷·대체</option>
-          <option>소제목 위치</option>
-          <option>화자 색 변경</option>
-          <option>화면·도표</option>
-        </select>
-      </label>
-      <label class="full">메모 <textarea id="addNote" rows="3" placeholder="무엇을 확인해야 하는지"></textarea></label>
-    </div>
-    <div class="m-actions">
-      <button class="btn ghost" data-close>취소</button>
-      <button id="addSave" class="btn primary">추가</button>
-    </div>
-  </div>
-
-  <!-- 설정 -->
   <div id="mSettings" class="modal-body" hidden>
     <button class="x" data-close aria-label="닫기">✕</button>
     <h3>설정</h3>
-    <div class="form">
-      <label class="full">새 PIN (숫자 4~12자리)
-        <input id="newPin" inputmode="numeric" maxlength="12" placeholder="새 PIN">
-      </label>
+
+    <h4>구글 드라이브 전송</h4>
+    <p class="m-sub">Apps Script 웹 앱(doPost) 주소를 넣으면 <b>📤 드라이브로 보내기</b>가 수정 지시서를 드라이브 폴더에 저장합니다.</p>
+    <label class="full">웹훅 URL
+      <input id="hookUrl" placeholder="https://script.google.com/macros/s/…/exec">
+    </label>
+    <div class="m-actions tight">
+      <button id="hookSave" class="btn primary sm">저장</button>
+      <button id="hookTest" class="btn ghost sm">연결 테스트</button>
     </div>
-    <div class="m-actions">
-      <button id="resetPin" class="btn ghost">기본값으로</button>
-      <button class="btn ghost" data-close>닫기</button>
-      <button id="savePin" class="btn primary">PIN 저장</button>
+
+    <h4>Apps Script 코드 <span class="tiny">(배포용 · 복사해서 script.google.com에 붙여넣기)</span></h4>
+    <pre id="gsCode" class="code"></pre>
+    <div class="m-actions tight"><button id="gsCopy" class="btn ghost sm">코드 복사</button></div>
+
+    <h4>PIN</h4>
+    <label class="full">새 PIN (숫자 4~12자리)<input id="newPin" inputmode="numeric" maxlength="12" placeholder="새 PIN"></label>
+    <div class="m-actions tight">
+      <button id="resetPin" class="btn ghost sm">기본값으로</button>
+      <button id="savePin" class="btn primary sm">PIN 저장</button>
     </div>
-    <hr>
-    <div class="m-actions">
-      <button id="clearJudge" class="btn danger">이 회차 판정 모두 지우기</button>
+
+    <h4>데이터</h4>
+    <div class="m-actions tight">
+      <button id="clearJudge" class="btn danger sm">이 회차 판정 모두 지우기</button>
     </div>
+    <button class="btn ghost wide" data-close>닫기</button>
   </div>
 </div>
 
