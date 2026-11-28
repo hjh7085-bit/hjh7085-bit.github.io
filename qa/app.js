@@ -31,7 +31,7 @@ const S = {
   cur: -1, mode: 'clip', clip: [0, 30],
   judge: {}, filter: 'sus', query: '',
   autoNext: true, loop: false, rate: 1,
-  scanned: false, scanBusy: false,
+  scanned: false, scanBusy: false, pending: null,
 };
 const V = $('#video');
 
@@ -230,11 +230,9 @@ function pause() { try { V.pause(); } catch { } }
 function togglePlay() { V.paused ? play() : pause(); }
 function clipLen() { return Math.max(0.1, S.clip[1] - S.clip[0]); }
 function seekTo(t) {
-  if (!V.duration && V.readyState < 1) {
-    V.addEventListener('loadedmetadata', () => { V.currentTime = t; }, { once: true });
-    return;
-  }
-  try { V.currentTime = Math.max(0, Math.min(t, (S.D ? S.D.duration : t) - 0.05)); } catch { }
+  const target = Math.max(0, Math.min(t, (S.D ? S.D.duration : t) - 0.05));
+  S.pending = target;            // 메타데이터가 늦게 와도 이 지점으로 다시 맞춘다
+  try { V.currentTime = target; } catch { }
 }
 function seekBy(d) {
   const base = S.mode === 'clip' ? S.clip : [0, S.D.duration];
@@ -341,7 +339,11 @@ function updateCaption(force) {
 function bindVideo() {
   V.addEventListener('loadedmetadata', () => {
     $('#vidMsg').hidden = true;
+    if (S.pending != null && Math.abs(V.currentTime - S.pending) > 0.3) { try { V.currentTime = S.pending; } catch { } }
     updateCaption(true);
+  });
+  V.addEventListener('canplay', () => {
+    if (S.pending != null && Math.abs(V.currentTime - S.pending) > 1) { try { V.currentTime = S.pending; } catch { } }
   });
   V.addEventListener('error', () => {
     $('#vidMsg').hidden = false;
@@ -355,6 +357,7 @@ function bindVideo() {
   });
   V.addEventListener('pause', () => { $('#btnPlay').textContent = '▶'; loopRAF(false); updateCaption(true); });
   V.addEventListener('timeupdate', () => {
+    if (S.pending != null && Math.abs(V.currentTime - S.pending) < 0.6) S.pending = null;
     updateCaption(false);
     if (S.mode === 'clip' && !V.paused && V.currentTime >= S.clip[1] - 0.06) {
       if (S.loop) { V.currentTime = S.clip[0]; }
