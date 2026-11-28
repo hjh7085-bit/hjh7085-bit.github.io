@@ -1,0 +1,1219 @@
+{
+ "ep": "19",
+ "title": "바다 밑 99%가 끊기면? 배 한 척이 인터넷을 멈춘다",
+ "series": "데니의 인사이트",
+ "generated": "2026-11-28 17:40",
+ "duration": 1827.6,
+ "source": {
+  "video": "ep19_1080p.mp4",
+  "md5_head": "8ac88240d3ce0a3442e466110060b94c",
+  "spec": "1920×1080 24.0fps h264",
+  "bitrate": "1749kbps",
+  "size_mb": 423.8,
+  "ass": "caps19.ass",
+  "stt": "asr30_ep19.json",
+  "captions": 695,
+  "stt_segments": 1429
+ },
+ "stats": {
+  "captions": 695,
+  "speakers": {
+   "F": 407,
+   "M": 288
+  },
+  "match": 0.7421,
+  "chapters": 5
+ },
+ "rules": [
+  {
+   "id": "audio_subs",
+   "label": "음성-자막 100% 일치",
+   "status": "fail",
+   "metric": "자동 일치율 74.2%",
+   "detail": "블록별 STT 대조 · 자막 단어 일치율 70% 미만 220블록(사람이 듣고 판정) · 전사 누락/미포착 28블록은 자동 판정 제외"
+  },
+  {
+   "id": "sentence_end",
+   "label": "문장 끝 미소멸·발화 누락",
+   "status": "warn",
+   "metric": "자막 없는 발화 36건",
+   "detail": "발화는 있는데 그 시각을 덮는 자막이 없는 구간(문장 끝이 먼저 사라지거나 자막이 빠진 곳)"
+  },
+  {
+   "id": "speaker_color",
+   "label": "남녀 화자 색상 구분",
+   "status": "pass",
+   "metric": "여 407 · 남 288 · 턴 207",
+   "detail": "여성 #FFFFFF · 남성 #7CE8FF · 오디오 턴과 1:1 매칭 대상"
+  },
+  {
+   "id": "readability",
+   "label": "자막 가독성(1~2줄·물음표)",
+   "status": "pass",
+   "metric": "최장 14자 · 3줄 0건",
+   "detail": "한 줄 21자 초과 0건 · 물음표 자막 39개"
+  },
+  {
+   "id": "chapter_cards",
+   "label": "소제목 카드 5개 표시",
+   "status": "warn",
+   "metric": "카드 5개",
+   "detail": "02:54 1부. 왜 하늘 아니라 바다인가 / 08:16 2부. 2cm 유리관이 8,000m를 버틴다 / 14:44 3부. 끊어지면 누가 고치나 / 18:38 4부. 바다 밑의 돈과 안보 / 24:20 5부. 한국의 케이블은 9개"
+  },
+  {
+   "id": "no_shake",
+   "label": "화면 떨림·인공모션 0건",
+   "status": "pass",
+   "metric": "정지컷 179컷",
+   "detail": "정지 이미지 1.2초 간격 프레임 차 0.00%(제작 기록) · 줌/팬 사용 없음"
+  },
+  {
+   "id": "chart_timing",
+   "label": "도표·설명 박스 타이밍",
+   "status": "pass",
+   "metric": "도표 14컷",
+   "detail": "도표·비교표·설명 박스 장면 수(발화 시점 등장·자막 비겹침은 카드별 확인)"
+  },
+  {
+   "id": "no_escape",
+   "label": "백슬래시·자막 겹침 0건",
+   "status": "pass",
+   "metric": "백슬래시 0 · 겹침 0",
+   "detail": "자막 695블록 · 최초 4.20s · 최종 1819.90s"
+  },
+  {
+   "id": "no_badge_info",
+   "label": "AI 배지·개인정보 0건",
+   "status": "pass",
+   "metric": "0건",
+   "detail": "화면 배지 미노출 원칙 · 자막 내 지명·실명·연락처 없음(제작 기록)"
+  },
+  {
+   "id": "quality",
+   "label": "1080p·20분 이상",
+   "status": "pass",
+   "metric": "1920×1080 · 30.5분",
+   "detail": "h264 24.0fps · 1749kbps · 423.8MB"
+  },
+  {
+   "id": "final_pass",
+   "label": "출고 전 4차 전수 검수",
+   "status": "manual",
+   "metric": "판정 진행률",
+   "detail": "아래 구간을 모두 판정하면 이 배지가 자동으로 채워집니다"
+  }
+ ],
+ "chapters": [
+  {
+   "t": 174.26,
+   "tc": "02:54",
+   "label": "1부. 왜 하늘 아니라 바다인가",
+   "card_len": 4.65,
+   "silence_before": 0.19
+  },
+  {
+   "t": 496.69,
+   "tc": "08:16",
+   "label": "2부. 2cm 유리관이 8,000m를 버틴다",
+   "card_len": 4.65,
+   "silence_before": 0.59
+  },
+  {
+   "t": 884.0,
+   "tc": "14:44",
+   "label": "3부. 끊어지면 누가 고치나",
+   "card_len": 4.65,
+   "silence_before": 0.1
+  },
+  {
+   "t": 1118.5,
+   "tc": "18:38",
+   "label": "4부. 바다 밑의 돈과 안보",
+   "card_len": 4.65,
+   "silence_before": 1.58
+  },
+  {
+   "t": 1460.66,
+   "tc": "24:20",
+   "label": "5부. 한국의 케이블은 9개",
+   "card_len": 4.65,
+   "silence_before": 0.66
+  }
+ ],
+ "items": [
+  {
+   "id": "ep19-01",
+   "t": 77.7,
+   "end": 80.38,
+   "tc": "01:17",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "지구를 감싼 바다에 깔려 있는 지름",
+   "captionLines": [
+    "우주를 맴도는 수천",
+    "개의 최첨단 위성이",
+    "지구를 감싼 바다에",
+    "깔려 있는 지름",
+    "2cm 남짓한 얇은",
+    "유리관이 우리가"
+   ],
+   "stt": "같은 심해에 깔려있는 지름 2cm 남짓한",
+   "sttSpan": [
+    77.72,
+    81.22
+   ],
+   "image": "assets/ep19/seg-01.jpg",
+   "audio": "assets/ep19/seg-01.mp3",
+   "audioStart": 76.2,
+   "audioLen": 6.68,
+   "shot": {
+    "kind": "img",
+    "name": "cable_ship",
+    "a": 76.0,
+    "b": 80.0
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-02",
+   "t": 146.7,
+   "end": 149.9,
+   "tc": "02:26",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "커다란 배 한 척이 앵커를 잘못",
+   "captionLines": [
+    "어, 그러면 만약",
+    "부산 앞바다에서",
+    "커다란 배 한",
+    "척이 앵커를 잘못",
+    "지진이라도 나면",
+    "어떻게 되는 건가요?"
+   ],
+   "stt": "앞바다에서 커다른 배한척이 다치를 잘못 내리거나 지진이라도 나면",
+   "sttSpan": [
+    145.43,
+    150.21
+   ],
+   "image": "assets/ep19/seg-02.jpg",
+   "audio": "assets/ep19/seg-02.mp3",
+   "audioStart": 145.2,
+   "audioLen": 7.2,
+   "shot": {
+    "kind": "img",
+    "name": "world_routes",
+    "a": 142.4,
+    "b": 148.0
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-03",
+   "t": 174.26,
+   "end": 178.91,
+   "tc": "02:54",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "소제목·전환 경계",
+    "무음 0.4초 미만"
+   ],
+   "caption": "가장 많이들 하시는 질문이죠. 그러니까요 / 세상 모든 정보가 얇은 관을",
+   "captionLines": [
+    "바로 오늘의 주제입니다",
+    "일부 하늘의",
+    "위성이 수천개 떠",
+    "있는데 왜 아직도",
+    "케이블입니까?",
+    "가장 많이들 하시는"
+   ],
+   "stt": "일부 하늘의 위성이 수천 개 떠 있는데 왜 아직도 케이블입니까 음 가장 많이들 하시는 질문이죠 그러니까요 세상 모든 정보가 그 얇은 권을 통과해야만 한다면 당연히 드는 의문이잖아요 하늘에 스페이스 X 통신위성 같은게",
+   "sttSpan": null,
+   "image": "assets/ep19/seg-03.jpg",
+   "audio": "assets/ep19/seg-03.mp3",
+   "audioStart": 173.76,
+   "audioLen": 8.65,
+   "shot": {
+    "kind": "card",
+    "name": "ch1",
+    "a": 174.113,
+    "b": 178.763
+   },
+   "chapter": {
+    "tc": "02:54",
+    "label": "1부. 왜 하늘 아니라 바다인가",
+    "card_len": 4.65,
+    "silence_before": 0.19
+   }
+  },
+  {
+   "id": "ep19-04",
+   "t": 185.96,
+   "end": 188.58,
+   "tc": "03:05",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "하늘의 스페이스 액스 통신 위성 같은 게 막 수천개나 또",
+   "captionLines": [
+    "통과해야 한다면 당연히",
+    "드는 의문이잖아요",
+    "하늘의 스페이스",
+    "액스 통신 위성",
+    "같은 게 막 수천개나 또"
+   ],
+   "stt": "하늘에 스페이스 X 통신위성 같은게 X 통신위성 같은게 막 수천개나 떠있는",
+   "sttSpan": [
+    185.06,
+    187.68
+   ],
+   "image": "assets/ep19/seg-04.jpg",
+   "audio": "assets/ep19/seg-04.mp3",
+   "audioStart": 184.46,
+   "audioLen": 6.62,
+   "shot": {
+    "kind": "clip",
+    "name": "p3571264",
+    "a": 182.763,
+    "b": 187.563
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-05",
+   "t": 256.48,
+   "end": 257.94,
+   "tc": "04:16",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "진공상태 속도에 3분의 2정도에",
+   "captionLines": [
+    "유리의 안을",
+    "통과할 때 속도가",
+    "진공상태 속도에",
+    "3분의 2정도에"
+   ],
+   "stt": "증공 상태 속도의 3분의 2 정도에",
+   "sttSpan": [
+    255.29,
+    257.97
+   ],
+   "image": "assets/ep19/seg-05.jpg",
+   "audio": "assets/ep19/seg-05.mp3",
+   "audioStart": 254.98,
+   "audioLen": 5.46,
+   "shot": {
+    "kind": "img",
+    "name": "globe_routes",
+    "a": 256.1,
+    "b": 261.7
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-06",
+   "t": 346.42,
+   "end": 348.38,
+   "tc": "05:46",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "아일랜드와 뉴펀들랜드를 있는",
+   "captionLines": [
+    "1800년대요. 네",
+    "아일랜드와 뉴펀들랜드를 있는",
+    "대서양 전신",
+    "케이블이 최초였죠"
+   ],
+   "stt": "네 아일랜드와 뉴펀드랜드를 잇는",
+   "sttSpan": [
+    344.59,
+    347.83
+   ],
+   "image": "assets/ep19/seg-06.jpg",
+   "audio": "assets/ep19/seg-06.mp3",
+   "audioStart": 344.92,
+   "audioLen": 5.96,
+   "shot": {
+    "kind": "img",
+    "name": "seafloor",
+    "a": 342.5,
+    "b": 348.1
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-07",
+   "t": 496.69,
+   "end": 501.34,
+   "tc": "08:16",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "소제목·전환 경계"
+   ],
+   "caption": "수많은 AI 데이터가 태평양 심해를 / 팔천 미터, 깊이, 바다 밑튼, 수업이",
+   "captionLines": [
+    "아주 흥미로운",
+    "공학적 기적인데요",
+    "들여다볼수록 상상이 안 가는",
+    "게 그거예요",
+    "수많은 AI 데이터가",
+    "태평양 심해를"
+   ],
+   "stt": "이것도 아주 흥미로운 공학적 기적인데요. 들으면 들을수록 상상이 안 가는 게 그거예요. 수많은 AI 데이터가 태평양 시매를 가로지려고 했다는 건데 8 ,000m 깊이 바다 밑은 수업이 상상을 초월하잖아요. 지름 2cm짜리 얇은 유리관이 도대체 어떻게",
+   "sttSpan": null,
+   "image": "assets/ep19/seg-07.jpg",
+   "audio": "assets/ep19/seg-07.mp3",
+   "audioStart": 496.19,
+   "audioLen": 8.65,
+   "shot": {
+    "kind": "card",
+    "name": "ch2",
+    "a": 496.537,
+    "b": 501.187
+   },
+   "chapter": {
+    "tc": "08:16",
+    "label": "2부. 2cm 유리관이 8,000m를 버틴다",
+    "card_len": 4.65,
+    "silence_before": 0.59
+   }
+  },
+  {
+   "id": "ep19-08",
+   "t": 543.76,
+   "end": 547.4,
+   "tc": "09:03",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "아우 상상만 해도 끔찍하네요 아우, 상상만 해도 끔찍하네요",
+   "captionLines": [
+    "엄지 손가락 위에 자동차요?",
+    "아우 상상만 해도 끔찍하네요",
+    "아우, 상상만",
+    "해도 끔찍하네요",
+    "그럼 그 얇은 정원호스가 그"
+   ],
+   "stt": "상상마리도 끔찍하네요. 상상마리도 끔찍하네요. 뼈도 못 추리겠는데요? 그럼 그 얇은",
+   "sttSpan": [
+    543.72,
+    545.16
+   ],
+   "image": "assets/ep19/seg-08.jpg",
+   "audio": "assets/ep19/seg-08.mp3",
+   "audioStart": 542.26,
+   "audioLen": 7.64,
+   "shot": {
+    "kind": "clip",
+    "name": "p1085656",
+    "a": 541.4,
+    "b": 545.4
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-09",
+   "t": 677.14,
+   "end": 681.18,
+   "tc": "11:17",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "8,000m 바다 밑으로 보낸다고요 케이블리면 바닷 밑에 증폭기가",
+   "captionLines": [
+    "거기에 15,000볼트",
+    "전기를 실어서",
+    "8,000m 바다",
+    "밑으로 보낸다고요",
+    "케이블리면 바닷",
+    "밑에 증폭기가"
+   ],
+   "stt": "8 ,000km짜리 케이블이면 바다 케이블이면 바다 밑에 전자기기가",
+   "sttSpan": [
+    677.5,
+    679.84
+   ],
+   "image": "assets/ep19/seg-09.jpg",
+   "audio": "assets/ep19/seg-09.mp3",
+   "audioStart": 675.64,
+   "audioLen": 8.04,
+   "shot": {
+    "kind": "clip",
+    "name": "p1085656",
+    "a": 675.0,
+    "b": 679.8
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-10",
+   "t": 785.34,
+   "end": 790.68,
+   "tc": "13:05",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "그래서 원래 2cm 이던 굵기를 그래서 원래 2cm이던 굵기를",
+   "captionLines": [
+    "그래서 원래",
+    "2cm 이던 굵기를",
+    "그래서 원래",
+    "2cm이던 굵기를",
+    "완전 무장을",
+    "시키고 심지어 해저"
+   ],
+   "stt": "원래 2cm이던 굵기를 50mm까지 굵기를 50mm까지 훌쩍 키워버립니다 완전 무장을 시키고",
+   "sttSpan": [
+    785.68,
+    788.9
+   ],
+   "image": "assets/ep19/seg-10.jpg",
+   "audio": "assets/ep19/seg-10.mp3",
+   "audioStart": 783.84,
+   "audioLen": 9.0,
+   "shot": {
+    "kind": "img",
+    "name": "cable_structure",
+    "a": 780.6,
+    "b": 786.2
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-11",
+   "t": 812.8,
+   "end": 814.02,
+   "tc": "13:32",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "사람과 배 때문이죠. 아, 앵커나",
+   "captionLines": [
+    "사람과 배 때문이죠.",
+    "아, 앵커나",
+    "네. 물론 깊은",
+    "바다에서도 지진이나"
+   ],
+   "stt": "아, 다치나 금을 같은 거요? 네. 물론 깊은",
+   "sttSpan": [
+    811.5,
+    815.96
+   ],
+   "image": "assets/ep19/seg-11.jpg",
+   "audio": "assets/ep19/seg-11.mp3",
+   "audioStart": 811.3,
+   "audioLen": 5.22,
+   "shot": {
+    "kind": "clip",
+    "name": "p1085656",
+    "a": 809.4,
+    "b": 815.0
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-12",
+   "t": 884.0,
+   "end": 888.65,
+   "tc": "14:44",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "소제목·전환 경계",
+    "무음 0.4초 미만"
+   ],
+   "caption": "두꺼운 걸로 지구 어딘가에서 케이블이 / 두 번씩 지구 어딘가에서 케이블이",
+   "captionLines": [
+    "세계적으로 1년에",
+    "무려 150건에서",
+    "1년에요. 그럼",
+    "평균을 내면 일주일에",
+    "두꺼운 걸로 지구",
+    "어딘가에서 케이블이"
+   ],
+   "stt": "200건에 단선사고가 발생합니다. 네? 1년에요? 그럼 평균을 내면 일주일에 두꺼운 꼴로 지구 어딘가에서 케이블이 끊어지고 있다는 거잖아요. 맞습니다. 그리고 이 사고의 70에서 80 %는 조업 중인 어선의 금울이나 상선의 앵코에 걸려서 뜯겨나가는",
+   "sttSpan": null,
+   "image": "assets/ep19/seg-12.jpg",
+   "audio": "assets/ep19/seg-12.mp3",
+   "audioStart": 883.5,
+   "audioLen": 8.65,
+   "shot": {
+    "kind": "card",
+    "name": "ch3",
+    "a": 883.85,
+    "b": 888.5
+   },
+   "chapter": {
+    "tc": "14:44",
+    "label": "3부. 끊어지면 누가 고치나",
+    "card_len": 4.65,
+    "silence_before": 0.1
+   }
+  },
+  {
+   "id": "ep19-13",
+   "t": 891.0,
+   "end": 902.06,
+   "tc": "14:51",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "그리고이 사고에 70%에서 80%는 그리고 이 사고의 70%에서 80%는 조업 중인 어선의 그물이나 상선의 앵커에 걸려서 뜯겨나가는 순전한 막망대에 한 가운데서 바닥에 깔린",
+   "captionLines": [
+    "두 번씩 지구",
+    "어딘가에서 케이블이",
+    "그리고이 사고에",
+    "70%에서 80%는",
+    "그리고 이 사고의",
+    "70%에서 80%는"
+   ],
+   "stt": "그리고 이 사고의 70에서 80 %는 조업 중인 70에서 80 %는 조업 중인 어선의 금울이나 상선의 앵코에 어선의 금울이나 상선의 앵코에 걸려서 뜯겨나가는 순전한 실수와 순전한 실수와 사고입니다. 망망대의 한가운데서 망망대의 한가운데서 바닥에 깔린 케이블이",
+   "sttSpan": [
+    890.61,
+    893.97
+   ],
+   "image": "assets/ep19/seg-13.jpg",
+   "audio": "assets/ep19/seg-13.mp3",
+   "audioStart": 889.5,
+   "audioLen": 9.0,
+   "shot": {
+    "kind": "clip",
+    "name": "p9339459",
+    "a": 888.5,
+    "b": 892.5
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-14",
+   "t": 970.64,
+   "end": 973.0,
+   "tc": "16:10",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "대기하는데만 22.5일이 걸립니다",
+   "captionLines": [
+    "중에서 복구선이",
+    "항구를 떠나기까지",
+    "대기하는데만",
+    "22.5일이 걸립니다",
+    "현장까지 항의하는데",
+    "7.5일이 더"
+   ],
+   "stt": "떠나기까지 대기하는 데만 22 .5일이 걸립니다.",
+   "sttSpan": [
+    969.14,
+    972.08
+   ],
+   "image": "assets/ep19/seg-14.jpg",
+   "audio": "assets/ep19/seg-14.mp3",
+   "audioStart": 969.14,
+   "audioLen": 6.36,
+   "shot": {
+    "kind": "clip",
+    "name": "p9339459",
+    "a": 967.7,
+    "b": 973.3
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-15",
+   "t": 1070.66,
+   "end": 1073.58,
+   "tc": "17:50",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "27번이나 단선이 일어났죠. 27번요?",
+   "captionLines": [
+    "27번이나 단선",
+    "일어났죠. 27번요?",
+    "27번이나 단선이",
+    "일어났죠. 27번요?",
+    "그리고 오프닝에서",
+    "말씀드린 2024년"
+   ],
+   "stt": "27번요? 그건 우연이라고 보기 힘들지 않나요? 그리고 오프닝에서",
+   "sttSpan": [
+    1068.98,
+    1074.22
+   ],
+   "image": "assets/ep19/seg-15.jpg",
+   "audio": "assets/ep19/seg-15.mp3",
+   "audioStart": 1069.16,
+   "audioLen": 6.92,
+   "shot": {
+    "kind": "card",
+    "name": "p_redsea",
+    "a": 1063.5,
+    "b": 1075.5
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-16",
+   "t": 1118.5,
+   "end": 1123.15,
+   "tc": "18:38",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "소제목·전환 경계"
+   ],
+   "caption": "안보 당국이 가장 두려워는 세 / 안보 당국이 가장 두려워하는 세",
+   "captionLines": [
+    "만약 누군가",
+    "의도를 가지고 얇은",
+    "관절을 노린다면",
+    "어떻게 되는 겁니까?",
+    "관 자체를 노린다면",
+    "어떻게 되는 겁니까?"
+   ],
+   "stt": "관대를 노린다면 어떻게 되는 겁니까? 이게 바로 안보 문제로 짓결되는 지점이군요. 네, 정확합니다. 안보 당국이 가장 두려워하는 3가지 취약점이 있는데요. 첫째, 전 세계 케이블 지도가 너무 투명하게 공개되어 있던 겁니다. 숨길 수가 없으니까요.",
+   "sttSpan": null,
+   "image": "assets/ep19/seg-16.jpg",
+   "audio": "assets/ep19/seg-16.mp3",
+   "audioStart": 1118.0,
+   "audioLen": 8.65,
+   "shot": {
+    "kind": "card",
+    "name": "ch4",
+    "a": 1118.352,
+    "b": 1123.002
+   },
+   "chapter": {
+    "tc": "18:38",
+    "label": "4부. 바다 밑의 돈과 안보",
+    "card_len": 4.65,
+    "silence_before": 1.58
+   }
+  },
+  {
+   "id": "ep19-17",
+   "t": 1124.44,
+   "end": 1126.36,
+   "tc": "18:44",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "안보 당국이 가장 두려워하는 세",
+   "captionLines": [
+    "안보 당국이 가장",
+    "두려워하는 세",
+    "첫째, 전 세계",
+    "케이블 지도가"
+   ],
+   "stt": "두려워하는 3가지 취약점이 있는데요. 첫째, 전 세계",
+   "sttSpan": [
+    1123.21,
+    1127.33
+   ],
+   "image": "assets/ep19/seg-17.jpg",
+   "audio": "assets/ep19/seg-17.mp3",
+   "audioStart": 1122.94,
+   "audioLen": 5.92,
+   "shot": {
+    "kind": "img",
+    "name": "globe_routes",
+    "a": 1123.002,
+    "b": 1127.002
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-18",
+   "t": 1152.44,
+   "end": 1155.72,
+   "tc": "19:12",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "무슨 가성비 끝판왕의 전략 무기가",
+   "captionLines": [
+    "무슨 가성비",
+    "끝판왕의 전략 무기가",
+    "혹시 그 불순한",
+    "의도가 엿보였던"
+   ],
+   "stt": "진짜 무슨 가성비급 편왕의 전략목이가",
+   "sttSpan": [
+    1151.65,
+    1154.13
+   ],
+   "image": "assets/ep19/seg-18.jpg",
+   "audio": "assets/ep19/seg-18.mp3",
+   "audioStart": 1150.94,
+   "audioLen": 7.28,
+   "shot": {
+    "kind": "img",
+    "name": "globe_routes",
+    "a": 1151.802,
+    "b": 1155.802
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-19",
+   "t": 1278.62,
+   "end": 1279.88,
+   "tc": "21:18",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "거대한 트랙픽을 남는 채 안",
+   "captionLines": [
+    "직접 깔은 게",
+    "더 싼 임계점에",
+    "거대한 트랙픽을 남는 채 안"
+   ],
+   "stt": "자기들만의 거대한 트래픽을 남 눈치",
+   "sttSpan": [
+    1276.34,
+    1279.78
+   ],
+   "image": "assets/ep19/seg-19.jpg",
+   "audio": "assets/ep19/seg-19.mp3",
+   "audioStart": 1277.12,
+   "audioLen": 5.26,
+   "shot": {
+    "kind": "img",
+    "name": "hft_desk",
+    "a": 1275.802,
+    "b": 1280.0
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-20",
+   "t": 1355.46,
+   "end": 1356.74,
+   "tc": "22:35",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "클라우드 시장을 지배하는 건 기본이고요. 이",
+   "captionLines": [
+    "클라우드 시장을 지배하는",
+    "건 기본이고요.이",
+    "클라우드 시장을 지배하는",
+    "건 기본이고요. 이"
+   ],
+   "stt": "기본이고요. 이 세계에서 가장 비싸게 팔리는",
+   "sttSpan": [
+    1353.6,
+    1356.6
+   ],
+   "image": "assets/ep19/seg-20.jpg",
+   "audio": "assets/ep19/seg-20.mp3",
+   "audioStart": 1353.96,
+   "audioLen": 5.28,
+   "shot": {
+    "kind": "img",
+    "name": "world_routes",
+    "a": 1353.6,
+    "b": 1358.4
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-21",
+   "t": 1394.7,
+   "end": 1396.78,
+   "tc": "23:14",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "단타 매매 시장에서는 이 5밀리초가",
+   "captionLines": [
+    "주식을 초당 수만",
+    "번 사고파는 초",
+    "단타 매매 시장에서는",
+    "이 5밀리초가",
+    "엄청난 차이를 갈라놓거든요"
+   ],
+   "stt": "이 5, 5 밀리초가 엄청난 불을 갈라놓거든요. 아 컴퓨터가 매매하니까요.",
+   "sttSpan": [
+    1392.3,
+    1397.5
+   ],
+   "image": "assets/ep19/seg-21.jpg",
+   "audio": "assets/ep19/seg-21.mp3",
+   "audioStart": 1393.2,
+   "audioLen": 6.08,
+   "shot": {
+    "kind": "img",
+    "name": "world_routes",
+    "a": 1391.6,
+    "b": 1396.4
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-22",
+   "t": 1460.66,
+   "end": 1465.31,
+   "tc": "24:20",
+   "kind": "chapter",
+   "severity": "mid",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "소제목·전환 경계"
+   ],
+   "caption": "9개로 옆나라 1분의 3분의 이래도 / 9개로 옆나라의 3분의 1에도",
+   "captionLines": [
+    "지진이 자전히 일본도 31개",
+    "지진이 자주 있는",
+    "일본도 31개",
+    "미국은 103개,",
+    "유럽은 152개의",
+    "자칭 IT"
+   ],
+   "stt": "미국은 103개, 유럽은 152개의 케이블을 가졌습니다. 자칭 IT 강국이라는 한국은 단 9개로, 옆나라 일본의 3분의 1에도 못 미치죠. 개수도 당연히 문제지만, 저는 아까 우회로와 경로 이야기를 듣고 더 철랑했습니다. 우리 데이터가",
+   "sttSpan": null,
+   "image": "assets/ep19/seg-22.jpg",
+   "audio": "assets/ep19/seg-22.mp3",
+   "audioStart": 1460.16,
+   "audioLen": 8.65,
+   "shot": {
+    "kind": "card",
+    "name": "ch5",
+    "a": 1460.51,
+    "b": 1465.16
+   },
+   "chapter": {
+    "tc": "24:20",
+    "label": "5부. 한국의 케이블은 9개",
+    "card_len": 4.65,
+    "silence_before": 0.66
+   }
+  },
+  {
+   "id": "ep19-23",
+   "t": 1546.62,
+   "end": 1550.38,
+   "tc": "25:46",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "투자해 초당 90테라비피에스를 늘리겠다고 투자를 확인하네요. SK브로드",
+   "captionLines": [
+    "투자해 초당 90테라",
+    "BPS를 늘리겠다고",
+    "투자해 초당",
+    "90테라비피에스를 늘리겠다고",
+    "투자를 확인하네요.",
+    "SK브로드"
+   ],
+   "stt": "BPS를 늘리겠다고 했습니다. 투자를 하긴 하네요. 에스케이브로드 투자를 하긴 하네요. 에스케이브로드 밴드도 부산에서 미국 캘리포니아를",
+   "sttSpan": [
+    1544.25,
+    1548.31
+   ],
+   "image": "assets/ep19/seg-23.jpg",
+   "audio": "assets/ep19/seg-23.mp3",
+   "audioStart": 1545.12,
+   "audioLen": 7.76,
+   "shot": {
+    "kind": "clip",
+    "name": "p38000679",
+    "a": 1543.5,
+    "b": 1547.5
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-24",
+   "t": 1596.32,
+   "end": 1598.24,
+   "tc": "26:36",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "F",
+   "speakerName": "여성",
+   "color": "#FFFFFF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "같은 위성으로 빼면 되지",
+   "captionLines": [
+    "같은 위송으로",
+    "빼고 파면 되지",
+    "같은 위성으로 빼면 되지"
+   ],
+   "stt": "빼고 파면 되지 않나요? 어... 소프트웨어가 트래픽을",
+   "sttSpan": [
+    1594.67,
+    1597.99
+   ],
+   "image": "assets/ep19/seg-24.jpg",
+   "audio": "assets/ep19/seg-24.mp3",
+   "audioStart": 1594.82,
+   "audioLen": 5.92,
+   "shot": {
+    "kind": "img",
+    "name": "landing_station",
+    "a": 1595.5,
+    "b": 1601.1
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-25",
+   "t": 1652.72,
+   "end": 1653.62,
+   "tc": "27:32",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "실무자나 청취자들이 당장 적용해",
+   "captionLines": [
+    "실무자나 청취자들이",
+    "당장 적용해"
+   ],
+   "stt": "당장 적용을 볼 만한 행동 지침 같은 게 좀 궁금합니다.",
+   "sttSpan": [
+    1650.83,
+    1654.35
+   ],
+   "image": "assets/ep19/seg-25.jpg",
+   "audio": "assets/ep19/seg-25.mp3",
+   "audioStart": 1651.22,
+   "audioLen": 5.0,
+   "shot": {
+    "kind": "img",
+    "name": "cable_structure",
+    "a": 1648.3,
+    "b": 1653.1
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-26",
+   "t": 1713.92,
+   "end": 1715.26,
+   "tc": "28:33",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "이건 정말 유용하니까 꼭 챙겨야겠네요. 이",
+   "captionLines": [
+    "이건 정말 유용하니까",
+    "꼭 챙겨야겠네요.이",
+    "이건 정말 유용하니까",
+    "꼭 챙겨야겠네요. 이"
+   ],
+   "stt": "이 복잡하고 방대한 이야기를 쫙 듣고 나니까 문득 재미있는",
+   "sttSpan": [
+    1712.83,
+    1717.05
+   ],
+   "image": "assets/ep19/seg-26.jpg",
+   "audio": "assets/ep19/seg-26.mp3",
+   "audioStart": 1712.42,
+   "audioLen": 5.34,
+   "shot": {
+    "kind": "clip",
+    "name": "p38000679",
+    "a": 1710.7,
+    "b": 1716.0
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-27",
+   "t": 1747.86,
+   "end": 1749.64,
+   "tc": "29:07",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "있는 셈이군요. 참 아이러니하죠. 이",
+   "captionLines": [
+    "있는 셈이군요",
+    "참 아이러니하죠이",
+    "있는 셈이군요. 참",
+    "아이러니하죠. 이"
+   ],
+   "stt": "이 인프라는 그야말로 싸서 위험한 게 아니라 싼데 대안조차",
+   "sttSpan": [
+    1746.29,
+    1751.36
+   ],
+   "image": "assets/ep19/seg-27.jpg",
+   "audio": "assets/ep19/seg-27.mp3",
+   "audioStart": 1746.36,
+   "audioLen": 5.78,
+   "shot": {
+    "kind": "clip",
+    "name": "p3840442",
+    "a": 1747.4,
+    "b": 1752.2
+   },
+   "chapter": null
+  },
+  {
+   "id": "ep19-28",
+   "t": 1791.4,
+   "end": 1793.64,
+   "tc": "29:51",
+   "kind": "mismatch",
+   "severity": "high",
+   "speaker": "M",
+   "speakerName": "남성",
+   "color": "#7CE8FF",
+   "types": [
+    "음성-자막 불일치"
+   ],
+   "caption": "손에 든 스마트폰이 평소와 조금",
+   "captionLines": [
+    "손에 든 스마트폰이",
+    "평소하는 조금",
+    "손에 든 스마트폰이",
+    "평소와 조금",
+    "다르게 보일 겁니다"
+   ],
+   "stt": "평소와는 조금 다르게 느껴지실 겁니다. 여러분은 평소에",
+   "sttSpan": [
+    1789.82,
+    1794.1
+   ],
+   "image": "assets/ep19/seg-28.jpg",
+   "audio": "assets/ep19/seg-28.mp3",
+   "audioStart": 1789.9,
+   "audioLen": 6.24,
+   "shot": {
+    "kind": "clip",
+    "name": "p38000679",
+    "a": 1790.6,
+    "b": 1795.4
+   },
+   "chapter": null
+  }
+ ]
+}
