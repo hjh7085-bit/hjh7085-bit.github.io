@@ -1656,7 +1656,8 @@
     Object.values(rt).forEach(a => {
       if (a.hidden) return;
       const feet = floorFeet(a.floor);
-      if (wx > a.x - 16 && wx < a.x + 16 && wy > feet - 92 && wy < feet + 8) {
+      const hw = cam.s < 1.2 ? 26 : 20;
+      if (wx > a.x - hw && wx < a.x + hw && wy > feet - 96 && wy < feet + 10) {
         if (!best || feet > floorFeet(best.floor)) best = a;
       }
     });
