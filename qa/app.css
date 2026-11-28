@@ -308,6 +308,13 @@ em{font-style:normal}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ── 낮은 화면(노트북 900px) ── */
+@media (max-height:920px) and (min-width:761px){
+  .vidwrap video{max-height:50vh}
+  .livecap{min-height:100px;padding:10px 15px 11px}
+  .side .preview{max-height:104px}
+}
+
 /* ── 반응형 ── */
 @media (max-width:1180px){
   .main{grid-template-columns:minmax(0,1fr) 340px}
