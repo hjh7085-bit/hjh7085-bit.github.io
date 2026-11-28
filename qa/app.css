@@ -100,7 +100,7 @@ em{font-style:normal}
 /* ── 플레이어 ── */
 .player{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .vidwrap{position:relative;background:#000;display:flex;justify-content:center;align-items:center}
-.vidwrap video{width:100%;height:auto;max-height:56vh;display:block;background:#000;object-fit:contain}
+.vidwrap video{width:100%;height:auto;max-height:62vh;display:block;background:#000;object-fit:contain}
 .vidmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13.5px;background:#04060a;text-align:center;padding:20px}
 .vidmsg[hidden]{display:none}
 .vidmsg.err{color:#ffb4b4}
@@ -178,7 +178,7 @@ em{font-style:normal}
 .vb.ok:hover,.vb.ok.on{background:var(--green);color:#04180f;border-color:var(--green)}
 .vb.fix{border-color:rgba(255,93,93,.4);color:#ffc3c3;background:rgba(255,93,93,.09)}
 .vb.fix:hover,.vb.fix.on{background:var(--red);color:#220404;border-color:var(--red)}
-.vb.mark{flex:0 0 auto;color:#ffd9a0;border-color:rgba(255,176,32,.42);background:rgba(255,176,32,.1);font-size:12.5px;padding:12px 10px}
+.vb.mark{flex:0 0 auto;min-width:max-content;color:#ffd9a0;border-color:rgba(255,176,32,.42);background:rgba(255,176,32,.1);font-size:12.5px;padding:12px 10px}
 .vb.mark:hover{background:var(--amber);color:#1a0f00}
 .vb.on kbd{background:rgba(0,0,0,.2);color:inherit;border-color:transparent}
 .an{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);padding-left:4px;user-select:none;white-space:nowrap;flex:0 0 auto}
