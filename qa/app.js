@@ -534,6 +534,10 @@ function renderList() {
   if (!S.D || !S.scanned) return;
   const list = visibleItems();
   const box = $('#list');
+  // 메모를 쓰는 중이면 다시 그린 뒤에도 같은 칸에 포커스를 돌려준다
+  const act = document.activeElement;
+  const focusId = act && act.dataset && act.dataset.note ? act.dataset.note : null;
+  const caret = focusId ? act.selectionStart : null;
   if (!list.length) {
     box.innerHTML = `<div class="list-empty" id="listEmpty"><p>이 조건에 맞는 구간이 없습니다.<br>탭을 바꾸거나 다시 스캔해 보세요.</p></div>`;
     return;
@@ -562,6 +566,10 @@ function renderList() {
       }, 180);
     });
   });
+  if (focusId) {
+    const back = $(`textarea[data-note="${CSS.escape(focusId)}"]`);
+    if (back) { back.focus(); if (caret != null) { try { back.setSelectionRange(caret, caret); } catch { } } }
+  }
   const badge = $('#itemBadge');
   if (S.cur >= 0 && S.mode === 'clip') {
     const idx = list.findIndex((x) => x.id === (allItems()[S.cur] || {}).id);
