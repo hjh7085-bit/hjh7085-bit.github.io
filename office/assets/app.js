@@ -125,6 +125,7 @@
     el.textContent = msg || '';
     el.className = 'hint' + (kind ? ' ' + kind : '');
   }
+  const GEMINI_HINT_IDLE = '키를 붙여넣으면 이 키로 지금 쓸 수 있는 모델 목록을 자동으로 불러옵니다.';
 
   // 드롭다운을 모델 목록으로 채운다 (models가 없으면 기본 추천 목록)
   function applyGeminiModelOptions(models, opts) {
@@ -981,6 +982,7 @@
     $('#geminiKey').value = s.geminiKey || '';
     applyGeminiModelOptions(null, { select: s.geminiModel || DEFAULT_SETTINGS.geminiModel });
     if (s.geminiKey && !S.geminiLoadedFor) setGeminiHint('키가 저장되어 있습니다. [내 키로 사용 가능 모델 불러오기]로 지금 쓸 수 있는 모델을 확인할 수 있습니다.', '');
+    else if (!s.geminiKey) setGeminiHint(GEMINI_HINT_IDLE, '');
     $('#oaiKey').value = s.oaiKey || '';
     $('#oaiBase').value = s.oaiBase || 'https://api.openai.com/v1';
     $('#oaiModel').value = s.oaiModel || 'gpt-4o-mini';
@@ -1068,6 +1070,11 @@
     }
     saveSettings();
     updateModeStrip();
+    if (S.settings.mode === 'gemini') {
+      setGeminiHint(S.settings.geminiKey
+        ? `저장되었습니다 · 사용 모델 ${S.settings.geminiModel}`
+        : GEMINI_HINT_IDLE, 'ok');
+    }
     setStatus('저장되었습니다 · ' + (S.settings.mode === 'demo' ? '데모 모드' : (S.settings.mode === 'gemini' ? S.settings.geminiModel : S.settings.oaiModel)), 'ok');
     toast('설정을 저장했습니다', 'ok');
   }
