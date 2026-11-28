@@ -107,7 +107,7 @@ async function boot() {
     const saved = localStorage.getItem(K.ep);
     const pick = eps.some((e) => e.file === saved) ? saved : eps[eps.length - 1].file;
     sel.value = pick;
-    sel.addEventListener('change', () => loadEpisode(sel.value));
+    sel.onchange = () => loadEpisode(sel.value);
     await loadEpisode(pick);
   } catch (err) {
     console.error(err);
@@ -115,8 +115,11 @@ async function boot() {
   }
 }
 
+let loadSeq = 0;
 async function loadEpisode(file) {
+  const seq = ++loadSeq;
   const d = await (await fetch('data/' + file, { cache: 'no-store' })).json();
+  if (seq !== loadSeq) return;      // 늦게 도착한 이전 회차 응답은 버린다
   pause();
   S.D = d;
   localStorage.setItem(K.ep, file);
