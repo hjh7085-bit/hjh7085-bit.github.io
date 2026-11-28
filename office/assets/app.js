@@ -1844,6 +1844,7 @@ ${core}
     renderFloorChips();
     renderFloorCards();
     renderRouting();
+    renderPanel();
     renderThreadTools();
     renderChat();
     renderStats();

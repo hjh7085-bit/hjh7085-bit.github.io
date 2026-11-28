@@ -234,9 +234,10 @@ ul{list-style:none;margin:0;padding:0}
 .fc-foot{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--dim)}
 
 /* ── right rail / command panel ── */
-.rail-right{position:sticky;top:78px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+.rail-right{position:sticky;top:78px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
   height:calc(100vh - 112px);min-height:560px;overflow:hidden;padding:0}
-.agent-head{padding:10px 12px 0}
+.agent-head{padding:10px 12px 0;min-width:0}
+.rail-right>*{min-width:0}
 .agent-head-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:start}
 .agent-portrait{width:52px;height:52px;border-radius:50%;flex:none;display:block}
 .agent-id b{display:block;font-size:13px;color:#f0f8ff;font-weight:600;line-height:1.3}
