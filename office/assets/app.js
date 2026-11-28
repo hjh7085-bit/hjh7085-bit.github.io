@@ -706,7 +706,7 @@
         if (r.allBusy) throw new Error(GEMINI_BUSY_MSG);
         throw new Error(`Gemini ${res.status} · ${short(txt, 160)}`);
       }
-      if (r.bypassed) toast(`혼잡 우회 · ${r.bypassed.from} → ${r.bypassed.to}로 연결됨`, 'warn');
+      if (r.bypassed && !(opts && opts.silent)) toast(`혼잡 우회 · ${r.bypassed.from} → ${r.bypassed.to}로 연결됨`, 'warn');
       let j; try { j = JSON.parse(txt); } catch (e) { throw new Error('Gemini 응답을 해석할 수 없습니다'); }
       const out = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [])
         .map(p => p.text || '').join('').trim();
@@ -775,7 +775,7 @@
         body = demoReport(id, st.task);
       } else {
         const t0 = Date.now();
-        body = await callAI(id, st.task);
+        body = await callAI(id, st.task, { silent: !!(opts && opts.silent) });
         const rest = 2200 - (Date.now() - t0);
         if (rest > 0) await sleep(rest);
       }
